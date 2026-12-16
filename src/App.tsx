@@ -18,6 +18,14 @@ function App() {
   return (
     <div className="app">
       <Header />
+
+      <Form
+        tasks={tasks}
+        setTasks={setTasks}
+        error={error}
+        setError={setError}
+      />
+
       {error && <Error error={error} setError={setError} />}
 
       {tasks.length > 0 ? (

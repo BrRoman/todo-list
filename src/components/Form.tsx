@@ -1,8 +1,38 @@
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+import styled, { css } from "styled-components";
 
 import type { Task, Tasks } from "../types";
 
+interface FormProps extends Tasks {
+  error: string;
+  setError: (error: string) => void;
+}
+
+const InputStyle = css`
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b3b3b3;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+
+  &:focus {
+    outline: none;
+    border-color: #007bff;
+  }
+`;
+
+const StyledInput = styled.input<{ $error?: string }>`
+  ${InputStyle}
+  border-color: ${(props) => props.$error && "#ff2b2b"};
+`;
+
+const StyledTextArea = styled.textarea`
+  ${InputStyle}
+`;
+
+const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
   // Estado para gestionar el añadir nuevas tareas con su formato:
   const [newTask, setNewTask] = useState<Task>({
     id: "",
@@ -14,7 +44,9 @@ import type { Task, Tasks } from "../types";
 
   // Manejar el cambio del input:
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
     const { name, value } = e.target;
     setNewTask({ ...newTask, [name]: value });
@@ -24,7 +56,7 @@ import type { Task, Tasks } from "../types";
   const handleAdd = () => {
     // Verificar que los datos de la tarea no están vacios:
     if (!newTask.title.trim()) {
-      console.log("Error al añadir la tarea");
+      setError("Falta el título de la tarea.");
       return;
     }
 
@@ -45,16 +77,17 @@ import type { Task, Tasks } from "../types";
 
   return (
     <>
-      <input
+      <StyledInput
         type="text"
         name="title"
         value={newTask.title}
         onChange={handleChange}
         placeholder="Título de la tarea"
+        $error={error}
       />
 
-      <input
-        type="text"
+      <StyledTextArea
+        rows={4}
         name="description"
         value={newTask.description}
         onChange={handleChange}
