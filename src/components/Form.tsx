@@ -88,7 +88,8 @@ const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
   };
 
   return (
-    <>
+    <div className="flex flex-col">
+      <label>Título:</label>
       <StyledInput
         type="text"
         name="title"
@@ -98,6 +99,7 @@ const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
         $error={error}
       />
 
+      <label>Descripción:</label>
       <StyledTextArea
         rows={4}
         name="description"
@@ -117,10 +119,13 @@ const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
         <option value="high">Alta</option>
       </StyledSelect>
 
-      <button className="cursor-pointer" onClick={handleAdd}>
-        Añadir tarea
+      <button
+        className="cursor-pointer rounded-md bg-blue-500 p-2 mt-4 text-white hover:bg-blue-600"
+        onClick={handleAdd}
+      >
+        Añadir
       </button>
-    </>
+    </div>
   );
 };
 
