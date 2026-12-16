@@ -32,13 +32,25 @@ const StyledTextArea = styled.textarea`
   ${InputStyle}
 `;
 
+const StyledSelect = styled.select`
+  border: 1px solid #b3b3b3;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+
+  &:focus {
+    outline: none;
+    border-color: #007bff;
+  }
+`;
+
 const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
   // Estado para gestionar el añadir nuevas tareas con su formato:
   const [newTask, setNewTask] = useState<Task>({
     id: "",
     title: "",
     description: "",
-    priority: "",
+    priority: "high",
     completed: false,
   });
 
@@ -94,12 +106,16 @@ const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
         placeholder="Descripción de la tarea"
       />
 
-      <select name="priority" value={newTask.priority} onChange={handleChange}>
-        <option value="">Seleccione prioridad</option>
+      <label>Prioridad:</label>
+      <StyledSelect
+        name="priority"
+        value={newTask.priority}
+        onChange={handleChange}
+      >
         <option value="low">Baja</option>
         <option value="medium">Media</option>
         <option value="high">Alta</option>
-      </select>
+      </StyledSelect>
 
       <button className="cursor-pointer" onClick={handleAdd}>
         Añadir tarea
