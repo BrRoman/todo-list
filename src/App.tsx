@@ -25,7 +25,7 @@ function App() {
   };
 
   return (
-    <div className="w-full md:w-3/4 md:m-8 p-4 flex flex-col">
+    <div className="w-full md:w-3/4 p-4 flex flex-col items-center">
       <Header displayForm={displayForm} toggleForm={toggleForm} />
 
       {displayForm && (
