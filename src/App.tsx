@@ -18,11 +18,11 @@ function App() {
     <div className="app">
       <Header />
 
-      <Form tasks={tasks} setTasks={setTasks} />
-
-      <Error />
-
-      <List tasks={tasks} setTasks={setTasks} />
+      {tasks.length > 0 ? (
+        <List tasks={tasks} setTasks={setTasks} />
+      ) : (
+        <p style={{ color: "#015700" }}>No hay tareas</p>
+      )}
     </div>
   );
 }
