@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, ViewTransition, startTransition } from "react";
 
 import Header from "./components/Header";
 import Form from "./components/Form";
 import Error from "./components/Error";
 import List from "./components/List";
+import { GoTriangleUp } from "react-icons/go";
 
 import type { Task } from "./types";
 
@@ -12,19 +13,37 @@ import "./App.css";
 function App() {
   // Estado para almacenar las tareas:
   const [tasks, setTasks] = useState<Task[]>([]);
+  // Estado para almacenar el display del Form:
+  const [displayForm, setDisplayForm] = useState(false);
   // Estado para almacenar el mensaje de error:
   const [error, setError] = useState("");
 
-  return (
-    <div className="app">
-      <Header />
+  const toggleForm = () => {
+    startTransition(() => {
+      setDisplayForm((prev) => !prev);
+    });
+  };
 
-      <Form
-        tasks={tasks}
-        setTasks={setTasks}
-        error={error}
-        setError={setError}
-      />
+  return (
+    <div className="w-full md:w-3/4 md:m-8 p-4 flex flex-col">
+      <Header displayForm={displayForm} toggleForm={toggleForm} />
+
+      {displayForm && (
+        <ViewTransition enter="fade" exit="fade">
+          <div className="flex flex-col items-center">
+            <button onClick={toggleForm}>
+              <GoTriangleUp />
+            </button>
+
+            <Form
+              tasks={tasks}
+              setTasks={setTasks}
+              error={error}
+              setError={setError}
+            />
+          </div>
+        </ViewTransition>
+      )}
 
       {error && <Error error={error} setError={setError} />}
 
