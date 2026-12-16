@@ -1,9 +1,13 @@
 ::view-transition-old(.fade) {
-  animation: 500ms ease-out both fade-out;
+  animation: 300ms ease-out both fade-out;
 }
 
 ::view-transition-new(.fade) {
-  animation: 500ms ease-in both fade-in;
+  animation: 300ms ease-in both fade-in;
+}
+
+::view-transition-group(.slide) {
+  animation: 300ms ease-in both fade-in;
 }
 
 @keyframes fade-in {

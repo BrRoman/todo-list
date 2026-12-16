@@ -45,13 +45,15 @@ function App() {
         </ViewTransition>
       )}
 
-      {error && <Error error={error} setError={setError} />}
+      <ViewTransition update="slide">
+        {error && <Error error={error} setError={setError} />}
 
-      {tasks.length > 0 ? (
-        <List tasks={tasks} setTasks={setTasks} />
-      ) : (
-        <p style={{ color: "#015700" }}>No hay tareas</p>
-      )}
+        {tasks.length > 0 ? (
+          <List tasks={tasks} setTasks={setTasks} />
+        ) : (
+          <p style={{ color: "#015700" }}>No hay tareas</p>
+        )}
+      </ViewTransition>
     </div>
   );
 }
