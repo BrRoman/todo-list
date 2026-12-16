@@ -10,3 +10,8 @@ export interface Tasks {
   tasks: Task[];
   setTasks: (tasks: Task[]) => void;
 }
+
+export interface TaskForm {
+  displayForm: boolean;
+  toggleForm: () => void;
+}
