@@ -14,6 +14,7 @@ const List = ({ tasks, setTasks }: Tasks) => {
     const newTasks = tasks.filter((task) => task.id !== id);
     setTasks(newTasks);
   };
+
   return (
     <ul>
       {tasks.map((task: Task) => (
