@@ -101,7 +101,9 @@ const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
         <option value="high">Alta</option>
       </select>
 
-      <button onClick={handleAdd}>Añadir tarea</button>
+      <button className="cursor-pointer" onClick={handleAdd}>
+        Añadir tarea
+      </button>
     </>
   );
 };
