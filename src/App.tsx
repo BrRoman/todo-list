@@ -30,8 +30,11 @@ function App() {
 
       {displayForm && (
         <ViewTransition enter="fade" exit="fade">
-          <div className="flex flex-col items-center">
-            <button onClick={toggleForm}>
+          <div className="w-full md:w-3/4 flex flex-col items-center border border-gray-300 rounded my-4 pb-4">
+            <button
+              onClick={toggleForm}
+              className="w-full flex justify-center bg-gray-100"
+            >
               <GoTriangleUp />
             </button>
 
