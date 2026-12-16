@@ -44,6 +44,12 @@ const StyledSelect = styled.select`
   }
 `;
 
+const StyledLabel = styled.label`
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #4b4b4b;
+`;
+
 const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
   // Estado para gestionar el añadir nuevas tareas con su formato:
   const [newTask, setNewTask] = useState<Task>({
@@ -88,36 +94,42 @@ const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
   };
 
   return (
-    <div className="flex flex-col">
-      <label>Título:</label>
-      <StyledInput
-        type="text"
-        name="title"
-        value={newTask.title}
-        onChange={handleChange}
-        placeholder="Título de la tarea"
-        $error={error}
-      />
+    <div className="w-full md:w-3/4 flex flex-col items-center px-4">
+      <div className="w-full flex flex-col mt-4 mb-2">
+        <StyledLabel>Título:</StyledLabel>
+        <StyledInput
+          type="text"
+          name="title"
+          value={newTask.title}
+          onChange={handleChange}
+          placeholder="Título de la tarea"
+          $error={error}
+        />
+      </div>
 
-      <label>Descripción:</label>
-      <StyledTextArea
-        rows={4}
-        name="description"
-        value={newTask.description}
-        onChange={handleChange}
-        placeholder="Descripción de la tarea"
-      />
+      <div className="w-full flex flex-col mt-4 mb-2">
+        <StyledLabel>Descripción:</StyledLabel>
+        <StyledTextArea
+          rows={4}
+          name="description"
+          value={newTask.description}
+          onChange={handleChange}
+          placeholder="Descripción de la tarea"
+        />
+      </div>
 
-      <label>Prioridad:</label>
-      <StyledSelect
-        name="priority"
-        value={newTask.priority}
-        onChange={handleChange}
-      >
-        <option value="low">Baja</option>
-        <option value="medium">Media</option>
-        <option value="high">Alta</option>
-      </StyledSelect>
+      <div className="w-full flex flex-col mt-4 mb-2">
+        <StyledLabel>Prioridad:</StyledLabel>
+        <StyledSelect
+          name="priority"
+          value={newTask.priority}
+          onChange={handleChange}
+        >
+          <option value="low">Baja</option>
+          <option value="medium">Media</option>
+          <option value="high">Alta</option>
+        </StyledSelect>
+      </div>
 
       <button
         className="cursor-pointer rounded-md bg-blue-500 p-2 mt-4 text-white hover:bg-blue-600"
