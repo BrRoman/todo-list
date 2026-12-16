@@ -13,10 +13,12 @@ function App() {
   // Estado para almacenar las tareas:
   const [tasks, setTasks] = useState<Task[]>([]);
   // Estado para almacenar el mensaje de error:
+  const [error, setError] = useState("");
 
   return (
     <div className="app">
       <Header />
+      {error && <Error error={error} setError={setError} />}
 
       {tasks.length > 0 ? (
         <List tasks={tasks} setTasks={setTasks} />
