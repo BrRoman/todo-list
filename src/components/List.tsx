@@ -1,7 +1,7 @@
 import type { Task, Tasks } from "../types";
 
 const List = ({ tasks, setTasks }: Tasks) => {
-  // Manejar marcar tarea como completada
+  // Manejar marcar tarea como completada:
   const handleCompleted = (id: string) => {
     const newTasks = tasks.map((task) =>
       task.id === id ? { ...task, completed: !task.completed } : task,
@@ -9,7 +9,7 @@ const List = ({ tasks, setTasks }: Tasks) => {
     setTasks(newTasks);
   };
 
-  // Manejar la eliminación de una tarea
+  // Manejar la eliminación de una tarea:
   const handleDelete = (id: string) => {
     const newTasks = tasks.filter((task) => task.id !== id);
     setTasks(newTasks);

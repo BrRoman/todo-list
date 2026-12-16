@@ -10,8 +10,9 @@ import type { Task } from "./types";
 import "./App.css";
 
 function App() {
-  // Estado para almacenar las tareas
+  // Estado para almacenar las tareas:
   const [tasks, setTasks] = useState<Task[]>([]);
+  // Estado para almacenar el mensaje de error:
 
   return (
     <div className="app">

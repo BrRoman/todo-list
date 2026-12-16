@@ -3,8 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 
 import type { Task, Tasks } from "../types";
 
-const Form = ({ tasks, setTasks }: Tasks) => {
-  // Estado para gestionar el añadir nuevas tareas con su formato
+  // Estado para gestionar el añadir nuevas tareas con su formato:
   const [newTask, setNewTask] = useState<Task>({
     id: "",
     title: "",
@@ -13,7 +12,7 @@ const Form = ({ tasks, setTasks }: Tasks) => {
     completed: false,
   });
 
-  // Manejar el cambio del input
+  // Manejar el cambio del input:
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
@@ -21,20 +20,20 @@ const Form = ({ tasks, setTasks }: Tasks) => {
     setNewTask({ ...newTask, [name]: value });
   };
 
-  // Manejar el añadir una nueva tarea
+  // Manejar el añadir una nueva tarea:
   const handleAdd = () => {
-    // Verificamos que los datos de la tarea no están vacios
+    // Verificar que los datos de la tarea no están vacios:
     if (!newTask.title.trim()) {
       console.log("Error al añadir la tarea");
       return;
     }
 
-    // Generar un id único
+    // Generar un id único:
     const newId = uuidv4();
 
-    // Desestructuramos los datos de "tasks" y de la "newTask" en un solo array
+    // Desestructurar los datos de "tasks" y de la "newTask" en un solo array:
     setTasks([...tasks, { ...newTask, id: newId }]);
-    // Limpiar el estado
+    // Limpiar el estado:
     setNewTask({
       id: "",
       title: "",
