@@ -22,11 +22,16 @@ const List = ({ tasks, setTasks }: Tasks) => {
           <div>
             <strong>{task.title}</strong>
             <p>{task.description}</p>
-            <small>Prioridad: {task.priority}</small>
+            <small>
+              Prioridad:{" "}
+              {{ high: "Alta", medium: "Media", low: "Baja" }[task.priority]}
+            </small>
           </div>
+
           <button onClick={() => handleCompleted(task.id)}>
             {task.completed ? "Terminada" : "Pendiente"}
           </button>
+
           <button onClick={() => handleDelete(task.id)}>Eliminar</button>
         </li>
       ))}
