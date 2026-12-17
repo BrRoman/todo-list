@@ -14,7 +14,3 @@ export interface TaskType {
   completed: boolean;
   date: Date;
 }
-
-// export interface ErrorType {
-//   message: string;
-// }
