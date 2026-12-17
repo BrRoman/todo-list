@@ -6,7 +6,7 @@ import type { Task, Tasks } from "../types";
 
 interface FormProps extends Tasks {
   error: string;
-  setError: (error: string) => void;
+  setError: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const InputStyle = css`
