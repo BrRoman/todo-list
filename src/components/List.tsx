@@ -12,6 +12,7 @@ const List = ({ tasks, onToggleCompleteTask, onDeleteTask }: ListType) => {
     <>
       {tasks.map((task: TaskType) => (
         <Task
+          key={task.id}
           task={task}
           onToggleComplete={onToggleCompleteTask}
           onDelete={onDeleteTask}
