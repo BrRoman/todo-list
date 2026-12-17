@@ -1,8 +1,12 @@
-import type { TaskForm } from "../types";
 import { GoTriangleDown } from "react-icons/go";
 import logo from "../assets/logo.png";
 
-const Header = ({ displayForm, toggleForm }: TaskForm) => {
+interface HeaderType {
+  displayForm: boolean;
+  toggleForm: () => void;
+}
+
+const Header = ({ displayForm, toggleForm }: HeaderType) => {
   return (
     <nav className="w-full md:w-3/4 flex items-center p-4 bg-gray-200 rounded-md">
       <img src={logo} alt="logo" className="w-8 me-4" />
