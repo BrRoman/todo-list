@@ -1,4 +1,4 @@
-import { useState, ViewTransition, startTransition } from "react";
+import { useState, useEffect, ViewTransition, startTransition } from "react";
 
 import Header from "./components/Header";
 import Form from "./components/Form";
@@ -10,11 +10,22 @@ import type { TaskType } from "./types";
 
 import "./App.css";
 
+const LOCAL_STORAGE = "todo_list";
+
 function App() {
   // Estado para almacenar las tareas:
-  const [tasks, setTasks] = useState<TaskType[]>([]);
+  const [tasks, setTasks] = useState<TaskType[]>(() => {
+    try {
+      const saved = localStorage.getItem(LOCAL_STORAGE);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
   // Estado para almacenar el display del Form:
   const [displayForm, setDisplayForm] = useState<boolean>(false);
+
   // Estado para almacenar el mensaje de error:
   const [error, setError] = useState<string>("");
 
@@ -37,6 +48,18 @@ function App() {
       setDisplayForm((prev) => !prev);
     });
   };
+
+  // Persistir los datos en el localStorage cada vez que 'tasks' cambia:
+  useEffect(() => {
+    try {
+      localStorage.setItem(LOCAL_STORAGE, JSON.stringify(tasks));
+    } catch (error) {
+      console.error(
+        "No se pudieron guardar las tareas en el localStorage:",
+        error,
+      );
+    }
+  }, [tasks]);
 
   return (
     <div className="w-full md:w-1/2 p-4 flex flex-col items-center">
