@@ -5,6 +5,10 @@
   --font-PM: "Permanent Marker", cursive;
 }
 
+body {
+  height: 100vh;
+}
+
 #root {
   display: flex;
   flex-direction: column;
