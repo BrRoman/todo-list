@@ -142,7 +142,7 @@ const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
         className="w-3/4 md:w-1/2 cursor-pointer rounded-md bg-blue-500 p-2 mt-4 text-white hover:bg-blue-600"
         onClick={handleAdd}
       >
-        Añadir
+        Guardar
       </button>
     </div>
   );
