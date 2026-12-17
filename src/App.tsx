@@ -29,7 +29,7 @@ function App() {
       <Header displayForm={displayForm} toggleForm={toggleForm} />
 
       {displayForm && (
-        <ViewTransition enter="fade" exit="fade">
+        <ViewTransition enter="form-fade" exit="form-fade" update="form-resize">
           <div className="w-full md:w-3/4 flex flex-col items-center border border-gray-300 rounded my-4 pb-4">
             <button
               onClick={toggleForm}
@@ -44,13 +44,15 @@ function App() {
               error={error}
               setError={setError}
             />
+
+            <ViewTransition exit="error-fade">
+              {error && <Error error={error} setError={setError} />}
+            </ViewTransition>
           </div>
         </ViewTransition>
       )}
 
-      <ViewTransition update="slide">
-        {error && <Error error={error} setError={setError} />}
-
+      <ViewTransition update="list-slide">
         {tasks.length > 0 ? (
           <List tasks={tasks} setTasks={setTasks} />
         ) : (

@@ -1,16 +1,12 @@
-::view-transition-old(.fade) {
-  animation: 300ms ease-out both fade-out;
+::view-transition-new(.form-fade) {
+  animation: 300ms ease-in both form-fade-in;
 }
 
-::view-transition-new(.fade) {
-  animation: 300ms ease-in both fade-in;
+::view-transition-old(.form-fade) {
+  animation: 300ms ease-out both form-fade-out;
 }
 
-::view-transition-group(.slide) {
-  animation: 300ms ease-in both fade-in;
-}
-
-@keyframes fade-in {
+@keyframes form-fade-in {
   from {
     opacity: 0;
   }
@@ -19,11 +15,34 @@
   }
 }
 
-@keyframes fade-out {
+@keyframes form-fade-out {
   from {
     opacity: 1;
   }
   to {
     opacity: 0;
   }
+}
+
+::view-transition-group(.form-resize) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.error-fade) {
+  animation: 500ms ease-out both error-fade-out;
+}
+
+@keyframes error-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+::view-transition-group(list-slide) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }

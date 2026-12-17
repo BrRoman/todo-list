@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, startTransition } from "react";
 import { v4 as uuidv4 } from "uuid";
 import styled, { css } from "styled-components";
 
@@ -74,7 +74,9 @@ const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
   const handleAdd = () => {
     // Verificar que los datos de la tarea no están vacios:
     if (!newTask.title.trim()) {
-      setError("Falta el título de la tarea.");
+      startTransition(() => {
+        setError("Falta el título de la tarea.");
+      });
       return;
     }
 
@@ -102,6 +104,11 @@ const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
           name="title"
           value={newTask.title}
           onChange={handleChange}
+          onClick={() =>
+            startTransition(() => {
+              setError("");
+            })
+          }
           placeholder="Título de la tarea"
           $error={error}
         />
