@@ -3,15 +3,19 @@ import type { TaskType } from "../types.ts";
 
 interface ListType {
   tasks: TaskType[];
-  onCompleteTask: (id: string) => void;
+  onToggleCompleteTask: (id: string) => void;
   onDeleteTask: (id: string) => void;
 }
 
-const List = ({ tasks, onCompleteTask, onDeleteTask }: ListType) => {
+const List = ({ tasks, onToggleCompleteTask, onDeleteTask }: ListType) => {
   return (
     <>
       {tasks.map((task: TaskType) => (
-        <Task task={task} onComplete={onCompleteTask} onDelete={onDeleteTask} />
+        <Task
+          task={task}
+          onToggleComplete={onToggleCompleteTask}
+          onDelete={onDeleteTask}
+        />
       ))}
     </>
   );

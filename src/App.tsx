@@ -18,8 +18,8 @@ function App() {
   // Estado para almacenar el mensaje de error:
   const [error, setError] = useState<string>("");
 
-  // Manejar marcar tarea como completada:
-  const onCompleteTask = (id: string) => {
+  // Manejar el cambio de estado "completada":
+  const onToggleCompleteTask = (id: string) => {
     const newTasks = tasks.map((task: TaskType) =>
       task.id === id ? { ...task, completed: !task.completed } : task,
     );
@@ -70,7 +70,7 @@ function App() {
         {tasks.length > 0 ? (
           <List
             tasks={tasks}
-            onCompleteTask={onCompleteTask}
+            onToggleCompleteTask={onToggleCompleteTask}
             onDeleteTask={onDeleteTask}
           />
         ) : (

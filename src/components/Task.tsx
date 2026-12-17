@@ -2,11 +2,11 @@ import { type TaskType as TaskBase, PRIORITY_LABELS } from "../types";
 
 interface TaskType {
   task: TaskBase;
-  onComplete: (id: string) => void;
+  onToggleComplete: (id: string) => void;
   onDelete: (id: string) => void;
 }
 
-const Task = ({ task, onComplete, onDelete }: TaskType) => {
+const Task = ({ task, onToggleComplete, onDelete }: TaskType) => {
   return (
     <div>
       <div className="flex">
@@ -18,7 +18,7 @@ const Task = ({ task, onComplete, onDelete }: TaskType) => {
         </p>
       </div>
 
-      <button onClick={() => onComplete(task.id)}>
+      <button onClick={() => onToggleComplete(task.id)}>
         {task.completed ? "Terminada" : "Pendiente"}
       </button>
 
