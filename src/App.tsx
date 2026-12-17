@@ -6,17 +6,17 @@ import Error from "./components/Error";
 import List from "./components/List";
 import { GoTriangleUp } from "react-icons/go";
 
-import type { Task } from "./types";
+import type { TaskType } from "./types";
 
 import "./App.css";
 
 function App() {
   // Estado para almacenar las tareas:
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useState<TaskType[]>([]);
   // Estado para almacenar el display del Form:
-  const [displayForm, setDisplayForm] = useState(false);
+  const [displayForm, setDisplayForm] = useState<boolean>(false);
   // Estado para almacenar el mensaje de error:
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string>("");
 
   const toggleForm = () => {
     startTransition(() => {

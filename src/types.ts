@@ -1,17 +1,20 @@
-export interface Task {
+type Priority = "high" | "medium" | "low";
+
+export const PRIORITY_LABELS: Record<string, string> = {
+  high: "Alta",
+  medium: "Media",
+  low: "Baja",
+};
+
+export interface TaskType {
   id: string;
   title: string;
   description: string;
-  priority: string;
+  priority: Priority;
   completed: boolean;
+  date: Date;
 }
 
-export interface Tasks {
-  tasks: Task[];
-  setTasks: (tasks: Task[]) => void;
-}
-
-export interface TaskForm {
-  displayForm: boolean;
-  toggleForm: () => void;
-}
+// export interface ErrorType {
+//   message: string;
+// }

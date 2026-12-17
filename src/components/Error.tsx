@@ -3,7 +3,7 @@ import { CiWarning } from "react-icons/ci";
 
 interface Error {
   error: string;
-  setError: React.Dispatch<React.SetStateAction<string>>;
+  setError: (error: string) => void;
 }
 
 const Error = ({ error, setError }: Error) => {

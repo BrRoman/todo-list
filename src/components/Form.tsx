@@ -2,11 +2,13 @@ import { useState, startTransition } from "react";
 import { v4 as uuidv4 } from "uuid";
 import styled, { css } from "styled-components";
 
-import type { Task, Tasks } from "../types";
+import type { TaskType } from "../types";
 
-interface FormProps extends Tasks {
+interface FormType {
+  tasks: TaskType[];
+  setTasks: (tasks: TaskType[]) => void;
   error: string;
-  setError: React.Dispatch<React.SetStateAction<string>>;
+  setError: (error: string) => void;
 }
 
 const InputStyle = css`
@@ -50,9 +52,9 @@ const StyledLabel = styled.label`
   color: #4b4b4b;
 `;
 
-const Form = ({ tasks, setTasks, error, setError }: FormProps) => {
+const Form = ({ tasks, setTasks, error, setError }: FormType) => {
   // Estado para gestionar el añadir nuevas tareas con su formato:
-  const [newTask, setNewTask] = useState<Task>({
+  const [newTask, setNewTask] = useState<TaskType>({
     id: "",
     title: "",
     description: "",
