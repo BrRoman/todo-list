@@ -18,6 +18,20 @@ function App() {
   // Estado para almacenar el mensaje de error:
   const [error, setError] = useState<string>("");
 
+  // Manejar marcar tarea como completada:
+  const onCompleteTask = (id: string) => {
+    const newTasks = tasks.map((task: TaskType) =>
+      task.id === id ? { ...task, completed: !task.completed } : task,
+    );
+    setTasks(newTasks);
+  };
+
+  // Manejar la eliminación de una tarea:
+  const onDeleteTask = (id: string) => {
+    const newTasks = tasks.filter((task: TaskType) => task.id !== id);
+    setTasks(newTasks);
+  };
+
   const toggleForm = () => {
     startTransition(() => {
       setDisplayForm((prev) => !prev);
@@ -54,7 +68,11 @@ function App() {
 
       <ViewTransition update="list-slide">
         {tasks.length > 0 ? (
-          <List tasks={tasks} setTasks={setTasks} />
+          <List
+            tasks={tasks}
+            onCompleteTask={onCompleteTask}
+            onDeleteTask={onDeleteTask}
+          />
         ) : (
           <p style={{ color: "#015700" }}>No hay tareas</p>
         )}

@@ -1,20 +1,12 @@
-import type { Task, Tasks } from "../types";
+import type { TaskType } from "../types.ts";
 
-const List = ({ tasks, setTasks }: Tasks) => {
-  // Manejar marcar tarea como completada:
-  const handleCompleted = (id: string) => {
-    const newTasks = tasks.map((task) =>
-      task.id === id ? { ...task, completed: !task.completed } : task,
-    );
-    setTasks(newTasks);
-  };
+interface ListType {
+  tasks: TaskType[];
+  onCompleteTask: (id: string) => void;
+  onDeleteTask: (id: string) => void;
+}
 
-  // Manejar la eliminación de una tarea:
-  const handleDelete = (id: string) => {
-    const newTasks = tasks.filter((task) => task.id !== id);
-    setTasks(newTasks);
-  };
-
+const List = ({ tasks, onCompleteTask, onDeleteTask }: ListType) => {
   return (
     <ul>
       {tasks.map((task: Task) => (
