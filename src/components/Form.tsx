@@ -60,6 +60,7 @@ const Form = ({ tasks, setTasks, error, setError }: FormType) => {
     description: "",
     priority: "high",
     completed: false,
+    date: new Date(),
   });
 
   // Manejar el cambio del input:
@@ -73,7 +74,7 @@ const Form = ({ tasks, setTasks, error, setError }: FormType) => {
   };
 
   // Manejar el añadir una nueva tarea:
-  const handleAdd = () => {
+  const handleSubmit = () => {
     // Verificar que los datos de la tarea no están vacios:
     if (!newTask.title.trim()) {
       startTransition(() => {
@@ -92,8 +93,9 @@ const Form = ({ tasks, setTasks, error, setError }: FormType) => {
       id: "",
       title: "",
       description: "",
-      priority: "",
+      priority: "high",
       completed: false,
+      date: new Date(),
     });
   };
 
@@ -142,7 +144,7 @@ const Form = ({ tasks, setTasks, error, setError }: FormType) => {
 
       <button
         className="w-3/4 md:w-1/2 cursor-pointer rounded-md bg-blue-500 p-2 mt-4 text-white hover:bg-blue-600"
-        onClick={handleAdd}
+        onClick={handleSubmit}
       >
         Guardar
       </button>
