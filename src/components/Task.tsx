@@ -8,7 +8,7 @@ interface TaskType {
 
 const Task = ({ task, onComplete, onDelete }: TaskType) => {
   return (
-    <>
+    <div>
       <div className="flex">
         <strong>{task.title}</strong>
         <p>{task.description}</p>
@@ -23,7 +23,7 @@ const Task = ({ task, onComplete, onDelete }: TaskType) => {
       </button>
 
       <button onClick={() => onDelete(task.id)}>Eliminar</button>
-    </>
+    </div>
   );
 };
 
