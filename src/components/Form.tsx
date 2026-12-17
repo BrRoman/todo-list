@@ -100,8 +100,8 @@ const Form = ({ tasks, setTasks, error, setError }: FormType) => {
   };
 
   return (
-    <div className="w-full md:w-3/4 flex flex-col items-center px-4">
-      <div className="w-full flex flex-col mt-4 mb-2">
+    <div className="w-full flex flex-col items-center px-4 bg-white">
+      <div className="w-full flex flex-col my-4">
         <StyledLabel>Título:</StyledLabel>
         <StyledInput
           type="text"
@@ -143,7 +143,7 @@ const Form = ({ tasks, setTasks, error, setError }: FormType) => {
       </div>
 
       <button
-        className="w-3/4 md:w-1/2 cursor-pointer rounded-md bg-blue-500 p-2 mt-4 text-white hover:bg-blue-600"
+        className="w-1/2 md:w-1/3 cursor-pointer rounded-md bg-blue-500 p-2 my-4 text-white hover:bg-blue-600"
         onClick={handleSubmit}
       >
         Guardar

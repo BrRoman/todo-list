@@ -39,12 +39,12 @@ function App() {
   };
 
   return (
-    <div className="w-full md:w-3/4 p-4 flex flex-col items-center">
+    <div className="w-full md:w-1/2 p-4 flex flex-col items-center">
       <Header displayForm={displayForm} toggleForm={toggleForm} />
 
       {displayForm && (
         <ViewTransition enter="form-fade" exit="form-fade" update="form-resize">
-          <div className="w-full md:w-3/4 flex flex-col items-center border border-gray-300 rounded my-4 pb-4">
+          <div className="w-full flex flex-col items-center border border-gray-300 rounded my-4 pb-4">
             <button
               onClick={toggleForm}
               className="w-full flex justify-center bg-gray-100"
