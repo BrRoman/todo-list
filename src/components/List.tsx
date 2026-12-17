@@ -1,41 +1,24 @@
-import type { Task, Tasks } from "../types";
+import Task from "./Task.tsx";
+import type { TaskType } from "../types.ts";
 
-const List = ({ tasks, setTasks }: Tasks) => {
-  // Manejar marcar tarea como completada:
-  const handleCompleted = (id: string) => {
-    const newTasks = tasks.map((task) =>
-      task.id === id ? { ...task, completed: !task.completed } : task,
-    );
-    setTasks(newTasks);
-  };
+interface ListType {
+  tasks: TaskType[];
+  onToggleCompleteTask: (id: string) => void;
+  onDeleteTask: (id: string) => void;
+}
 
-  // Manejar la eliminación de una tarea:
-  const handleDelete = (id: string) => {
-    const newTasks = tasks.filter((task) => task.id !== id);
-    setTasks(newTasks);
-  };
-
+const List = ({ tasks, onToggleCompleteTask, onDeleteTask }: ListType) => {
   return (
-    <ul>
-      {tasks.map((task: Task) => (
-        <li key={task.id}>
-          <div>
-            <strong>{task.title}</strong>
-            <p>{task.description}</p>
-            <small>
-              Prioridad:{" "}
-              {{ high: "Alta", medium: "Media", low: "Baja" }[task.priority]}
-            </small>
-          </div>
-
-          <button onClick={() => handleCompleted(task.id)}>
-            {task.completed ? "Terminada" : "Pendiente"}
-          </button>
-
-          <button onClick={() => handleDelete(task.id)}>Eliminar</button>
-        </li>
+    <>
+      {tasks.map((task: TaskType) => (
+        <Task
+          key={task.id}
+          task={task}
+          onToggleComplete={onToggleCompleteTask}
+          onDelete={onDeleteTask}
+        />
       ))}
-    </ul>
+    </>
   );
 };
 

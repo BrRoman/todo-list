@@ -11,15 +11,24 @@ interface TaskType {
 
 const Task = ({ task, onToggleComplete, onDelete }: TaskType) => {
   return (
-    <div className="w-100 flex flex-col border border-gray-200 bg-white rounded-xl my-3 p-3">
+    <div className="w-full flex flex-col border border-gray-200 bg-white rounded-xl mt-3 p-3">
       <div className="flex flex-col">
-        <div className="flex">
+        <div className="flex items-end">
           <strong>{task.title}</strong>
+
           <small className="ms-auto font-bold">
             <span className="me-2">Prioridad:</span>
             {PRIORITY_LABELS[task.priority]}
           </small>
         </div>
+
+        <small>
+          <span className="me-1">Creada el:</span>
+          <strong>{new Date(task.date).toLocaleDateString("es-ES")} </strong>
+          <span className="me-1">a las:</span>
+          <strong>{new Date(task.date).toLocaleTimeString("es-ES")}</strong>
+        </small>
+
         <p>{task.description}</p>
       </div>
 
@@ -29,9 +38,9 @@ const Task = ({ task, onToggleComplete, onDelete }: TaskType) => {
           onClick={() => onToggleComplete(task.id)}
         >
           {task.completed ? (
-            <MdOutlineCheckBoxOutlineBlank className="text-4xl" />
-          ) : (
             <MdOutlineCheckBox className="text-4xl" />
+          ) : (
+            <MdOutlineCheckBoxOutlineBlank className="text-4xl" />
           )}
           <span className="ms-1 text-sm">Terminada</span>
         </button>
