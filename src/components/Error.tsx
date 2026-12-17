@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import styled from "styled-components";
+import { CiWarning } from "react-icons/ci";
 
 interface Error {
   error: string;
@@ -32,13 +32,9 @@ const Error = ({ error, setError }: Error) => {
   });
 
   return (
-    <>
-      {showElement && (
-        <FadeOut className="bg-red-500 p-2 text-center text-white rounded-md mb-2">
-          {error}
-        </FadeOut>
-      )}
-    </>
+    <div className="flex items-center text-center text-red-700 font-bold my-4">
+      <CiWarning className="text-4xl font-bold" /> {error}
+    </div>
   );
 };
 
