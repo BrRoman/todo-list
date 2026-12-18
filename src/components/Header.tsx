@@ -22,7 +22,7 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderType) => {
     <nav className="w-full flex items-center p-4 bg-gray-200 rounded-md">
       <img src={logo} alt="logo" className="w-8 me-4" />
 
-      <h1 className="font-PM text-2xl text-gray-800">Todo List</h1>
+      <h1 className="font-PM text-2xl text-amber-600">Todo List</h1>
 
       <CiLight className="ml-auto text-4xl" title="Modo claro" />
       <CiDark className="text-4xl" title="Modo oscuro" />
