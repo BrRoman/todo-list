@@ -140,6 +140,11 @@ const Form = ({
       completed: false,
       date: new Date(),
     });
+
+    // Cerrar form:
+    startTransition(() => {
+      setDisplayForm(false);
+    });
   };
 
   return (
