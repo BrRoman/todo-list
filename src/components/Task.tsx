@@ -51,6 +51,12 @@ const Task = ({
                 title="Editar esta tarea"
                 onClick={() => handleClickTask()}
               />
+
+              <FaTrash
+                className="text-red-800 cursor-pointer ms-2"
+                title="Eliminar esta tarea"
+                onClick={() => onDelete(task.id)}
+              />
             </div>
           </div>
         </div>
@@ -69,14 +75,6 @@ const Task = ({
             <MdOutlineCheckBoxOutlineBlank className="text-4xl" />
           )}
           <span className="ms-1 text-sm">Terminada</span>
-        </button>
-
-        <button
-          className="flex items-center bg-red-800 text-white px-4 rounded-xl w-32 h-8"
-          onClick={() => onDelete(task.id)}
-        >
-          <FaTrash />
-          <span className="ms-1 text-sm">Eliminar</span>
         </button>
       </div>
     </div>
