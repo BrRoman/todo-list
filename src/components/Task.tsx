@@ -28,26 +28,32 @@ const Task = ({
     <div className="w-full flex flex-col border border-gray-200 bg-white rounded-xl mt-3 p-3">
       <div className="flex flex-col">
         <div className="flex items-start">
-          <strong>{task.title}</strong>
+          <strong className="max-w-1/2">{task.title}</strong>
 
-          <small className="ms-auto font-bold">
-            <span className="me-1">Prioridad:</span>
-            {PRIORITY_LABELS[task.priority]}
-          </small>
+          <div className="flex flex-col ms-auto">
+            <small>
+              <span className="me-1">Creada el:</span>
+              <strong>
+                {new Date(task.date).toLocaleDateString("es-ES")}{" "}
+              </strong>
+              <span className="me-1">a las:</span>
+              <strong>{new Date(task.date).toLocaleTimeString("es-ES")}</strong>
+            </small>
 
-          <FaPencilAlt
-            className="cursor-pointer text-amber-600 ms-2"
-            title="Editar esta tarea"
-            onClick={() => handleClickTask()}
-          />
+            <div className="flex items-center">
+              <small className="ms-auto font-bold">
+                <span className="me-1">Prioridad:</span>
+                {PRIORITY_LABELS[task.priority]}
+              </small>
+
+              <FaPencilAlt
+                className="cursor-pointer text-amber-600 ms-2"
+                title="Editar esta tarea"
+                onClick={() => handleClickTask()}
+              />
+            </div>
+          </div>
         </div>
-
-        <small>
-          <span className="me-1">Creada el:</span>
-          <strong>{new Date(task.date).toLocaleDateString("es-ES")} </strong>
-          <span className="me-1">a las:</span>
-          <strong>{new Date(task.date).toLocaleTimeString("es-ES")}</strong>
-        </small>
 
         <p>{task.description}</p>
       </div>
