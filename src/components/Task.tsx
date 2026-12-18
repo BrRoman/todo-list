@@ -1,4 +1,5 @@
 import { type TaskType as TaskBase, PRIORITY_LABELS } from "../types";
+import { FaPencilAlt } from "react-icons/fa";
 import { MdOutlineCheckBox } from "react-icons/md";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
 import { FaTrash } from "react-icons/fa";
@@ -24,18 +25,21 @@ const Task = ({
   };
 
   return (
-    <div
-      className="cursor-pointer w-full flex flex-col border border-gray-200 bg-white rounded-xl mt-3 p-3"
-      onClick={() => handleClickTask()}
-    >
+    <div className="w-full flex flex-col border border-gray-200 bg-white rounded-xl mt-3 p-3">
       <div className="flex flex-col">
-        <div className="flex items-end">
+        <div className="flex items-start">
           <strong>{task.title}</strong>
 
           <small className="ms-auto font-bold">
-            <span className="me-2">Prioridad:</span>
+            <span className="me-1">Prioridad:</span>
             {PRIORITY_LABELS[task.priority]}
           </small>
+
+          <FaPencilAlt
+            className="cursor-pointer text-amber-600 ms-2"
+            title="Editar esta tarea"
+            onClick={() => handleClickTask()}
+          />
         </div>
 
         <small>
