@@ -14,7 +14,7 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderType) => {
   const handleClick = () => {
     setActiveTaskId("");
     startTransition(() => {
-      setDisplayForm((prev) => !prev);
+      setDisplayForm(true);
     });
   };
 

@@ -1,10 +1,9 @@
-import { useState, useEffect, ViewTransition, startTransition } from "react";
+import { useState, useEffect, ViewTransition } from "react";
 
 import Header from "./components/Header";
 import Form from "./components/Form";
 import Error from "./components/Error";
 import List from "./components/List";
-import { GoTriangleUp } from "react-icons/go";
 
 import type { TaskType } from "./types";
 
@@ -61,27 +60,17 @@ function App() {
   return (
     <div className="w-full md:w-1/2 p-4 flex flex-col items-center">
       <Header
-        displayForm={displayForm}
         setDisplayForm={setDisplayForm}
         setActiveTaskId={setActiveTaskId}
       />
 
       {displayForm && (
         <ViewTransition enter="form-fade" exit="form-fade" update="form-resize">
-          <div className="w-full flex flex-col items-center border border-gray-300 rounded my-4 pb-4">
-            <button
-              onClick={() =>
-                startTransition(() => {
-                  setDisplayForm((prev) => !prev);
-                })
-              }
-              className="w-full flex justify-center bg-gray-100"
-            >
-              <GoTriangleUp />
-            </button>
-
+          <div className="w-full flex flex-col items-center my-4 pb-4 bg-white rounded-md">
             <Form
               key={activeTaskId}
+              displayForm={displayForm}
+              setDisplayForm={setDisplayForm}
               tasks={tasks}
               setTasks={setTasks}
               activeTask={tasks.find((t) => t.id === activeTaskId) ?? null}

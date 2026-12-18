@@ -1,11 +1,14 @@
 import { useState, startTransition } from "react";
 import { v4 as uuidv4 } from "uuid";
 import styled, { css } from "styled-components";
+import { GoTriangleUp } from "react-icons/go";
 
 import type { TaskType } from "../types";
 
 interface FormType {
   key: string;
+  displayForm: boolean;
+  setDisplayForm: React.Dispatch<React.SetStateAction<boolean>>;
   tasks: TaskType[];
   setTasks: (tasks: TaskType[]) => void;
   activeTask: TaskType | null;
@@ -56,6 +59,8 @@ const StyledLabel = styled.label`
 `;
 
 const Form = ({
+  displayForm,
+  setDisplayForm,
   tasks,
   setTasks,
   activeTask,
@@ -138,7 +143,20 @@ const Form = ({
   };
 
   return (
-    <div className="w-full flex flex-col items-center px-4 bg-white">
+    <div className="w-full flex flex-col items-center px-4">
+      {displayForm && (
+        <button
+          onClick={() =>
+            startTransition(() => {
+              setDisplayForm((prev) => !prev);
+            })
+          }
+          className="flex justify-center"
+        >
+          <GoTriangleUp />
+        </button>
+      )}
+
       <div className="w-full flex flex-col my-4">
         <StyledLabel>Título:</StyledLabel>
         <StyledInput
