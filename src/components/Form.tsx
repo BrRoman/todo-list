@@ -5,8 +5,11 @@ import styled, { css } from "styled-components";
 import type { TaskType } from "../types";
 
 interface FormType {
+  key: string;
   tasks: TaskType[];
   setTasks: (tasks: TaskType[]) => void;
+  activeTask: TaskType | null;
+  setActiveTask: React.Dispatch<React.SetStateAction<string>>;
   error: string;
   setError: (error: string) => void;
 }
@@ -52,16 +55,34 @@ const StyledLabel = styled.label`
   color: #4b4b4b;
 `;
 
-const Form = ({ tasks, setTasks, error, setError }: FormType) => {
-  // Estado para gestionar el añadir nuevas tareas con su formato:
-  const [newTask, setNewTask] = useState<TaskType>({
-    id: "",
-    title: "",
-    description: "",
-    priority: "high",
-    completed: false,
-    date: new Date(),
-  });
+const Form = ({
+  tasks,
+  setTasks,
+  activeTask,
+  setActiveTask,
+  error,
+  setError,
+}: FormType) => {
+  // Estado para gestionar el añadir/modificar tareas:
+  const [newTask, setNewTask] = useState<TaskType>(
+    activeTask
+      ? {
+          id: activeTask.id,
+          title: activeTask.title,
+          description: activeTask.description,
+          priority: activeTask.priority,
+          completed: activeTask.completed,
+          date: activeTask.date,
+        }
+      : {
+          id: "",
+          title: "",
+          description: "",
+          priority: "high",
+          completed: false,
+          date: new Date(),
+        },
+  );
 
   // Manejar el cambio del input:
   const handleChange = (
@@ -73,7 +94,23 @@ const Form = ({ tasks, setTasks, error, setError }: FormType) => {
     setNewTask({ ...newTask, [name]: value });
   };
 
-  // Manejar el añadir una nueva tarea:
+  const addTask = (newTask: TaskType) => {
+    // Generar un id único:
+    const newId = uuidv4();
+
+    // Desestructurar los datos de "tasks" y de la "newTask" en un solo array:
+    setTasks([...tasks, { ...newTask, id: newId }]);
+  };
+
+  const updateTask = (newTask: TaskType) => {
+    const newTasks = tasks.map((task: TaskType) =>
+      task.id === newTask.id ? newTask : task,
+    );
+    setTasks(newTasks);
+    setActiveTask("");
+  };
+
+  // Manejar el añadir/modificar una nueva tarea:
   const handleSubmit = () => {
     // Verificar que los datos de la tarea no están vacios:
     if (!newTask.title.trim()) {
@@ -83,11 +120,12 @@ const Form = ({ tasks, setTasks, error, setError }: FormType) => {
       return;
     }
 
-    // Generar un id único:
-    const newId = uuidv4();
+    if (activeTask) {
+      updateTask(newTask);
+    } else {
+      addTask(newTask);
+    }
 
-    // Desestructurar los datos de "tasks" y de la "newTask" en un solo array:
-    setTasks([...tasks, { ...newTask, id: newId }]);
     // Limpiar el estado:
     setNewTask({
       id: "",

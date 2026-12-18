@@ -26,6 +26,9 @@ function App() {
   // Estado para almacenar el display del Form:
   const [displayForm, setDisplayForm] = useState<boolean>(false);
 
+  // Estado para almacenar el ID de la tarea activa (seleccionada por el usuario en la lista):
+  const [activeTaskId, setActiveTaskId] = useState<string>("");
+
   // Estado para almacenar el mensaje de error:
   const [error, setError] = useState<string>("");
 
@@ -43,12 +46,6 @@ function App() {
     setTasks(newTasks);
   };
 
-  const toggleForm = () => {
-    startTransition(() => {
-      setDisplayForm((prev) => !prev);
-    });
-  };
-
   // Persistir los datos en el localStorage cada vez que 'tasks' cambia:
   useEffect(() => {
     try {
@@ -63,21 +60,32 @@ function App() {
 
   return (
     <div className="w-full md:w-1/2 p-4 flex flex-col items-center">
-      <Header displayForm={displayForm} toggleForm={toggleForm} />
+      <Header
+        displayForm={displayForm}
+        setDisplayForm={setDisplayForm}
+        setActiveTaskId={setActiveTaskId}
+      />
 
       {displayForm && (
         <ViewTransition enter="form-fade" exit="form-fade" update="form-resize">
           <div className="w-full flex flex-col items-center border border-gray-300 rounded my-4 pb-4">
             <button
-              onClick={toggleForm}
+              onClick={() =>
+                startTransition(() => {
+                  setDisplayForm((prev) => !prev);
+                })
+              }
               className="w-full flex justify-center bg-gray-100"
             >
               <GoTriangleUp />
             </button>
 
             <Form
+              key={activeTaskId}
               tasks={tasks}
               setTasks={setTasks}
+              activeTask={tasks.find((t) => t.id === activeTaskId) ?? null}
+              setActiveTask={setActiveTaskId}
               error={error}
               setError={setError}
             />
@@ -93,6 +101,8 @@ function App() {
         {tasks.length > 0 ? (
           <List
             tasks={tasks}
+            setActiveTaskId={setActiveTaskId}
+            setDisplayForm={setDisplayForm}
             onToggleCompleteTask={onToggleCompleteTask}
             onDeleteTask={onDeleteTask}
           />

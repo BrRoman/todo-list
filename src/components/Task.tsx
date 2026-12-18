@@ -5,13 +5,29 @@ import { FaTrash } from "react-icons/fa";
 
 interface TaskType {
   task: TaskBase;
+  setActiveTaskId: React.Dispatch<React.SetStateAction<string>>;
+  setDisplayForm: React.Dispatch<React.SetStateAction<boolean>>;
   onToggleComplete: (id: string) => void;
   onDelete: (id: string) => void;
 }
 
-const Task = ({ task, onToggleComplete, onDelete }: TaskType) => {
+const Task = ({
+  task,
+  setActiveTaskId,
+  setDisplayForm,
+  onToggleComplete,
+  onDelete,
+}: TaskType) => {
+  const handleClickTask = () => {
+    setActiveTaskId(task.id);
+    setDisplayForm(true);
+  };
+
   return (
-    <div className="w-full flex flex-col border border-gray-200 bg-white rounded-xl mt-3 p-3">
+    <div
+      className="cursor-pointer w-full flex flex-col border border-gray-200 bg-white rounded-xl mt-3 p-3"
+      onClick={() => handleClickTask()}
+    >
       <div className="flex flex-col">
         <div className="flex items-end">
           <strong>{task.title}</strong>
@@ -34,7 +50,7 @@ const Task = ({ task, onToggleComplete, onDelete }: TaskType) => {
 
       <div className="flex gap-2 justify-center mt-3">
         <button
-          className="flex items-center border bg-green-900 text-white px-4 rounded-xl w-32"
+          className="flex items-center bg-green-900 text-white px-4 rounded-xl w-32 h-8"
           onClick={() => onToggleComplete(task.id)}
         >
           {task.completed ? (
@@ -46,7 +62,7 @@ const Task = ({ task, onToggleComplete, onDelete }: TaskType) => {
         </button>
 
         <button
-          className="flex items-center border bg-red-800 text-white px-4 rounded-xl w-32"
+          className="flex items-center bg-red-800 text-white px-4 rounded-xl w-32 h-8"
           onClick={() => onDelete(task.id)}
         >
           <FaTrash />

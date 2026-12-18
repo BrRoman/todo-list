@@ -3,17 +3,27 @@ import type { TaskType } from "../types.ts";
 
 interface ListType {
   tasks: TaskType[];
+  setActiveTaskId: React.Dispatch<React.SetStateAction<string>>;
+  setDisplayForm: React.Dispatch<React.SetStateAction<boolean>>;
   onToggleCompleteTask: (id: string) => void;
   onDeleteTask: (id: string) => void;
 }
 
-const List = ({ tasks, onToggleCompleteTask, onDeleteTask }: ListType) => {
+const List = ({
+  tasks,
+  setActiveTaskId,
+  setDisplayForm,
+  onToggleCompleteTask,
+  onDeleteTask,
+}: ListType) => {
   return (
     <>
       {tasks.map((task: TaskType) => (
         <Task
           key={task.id}
           task={task}
+          setActiveTaskId={setActiveTaskId}
+          setDisplayForm={setDisplayForm}
           onToggleComplete={onToggleCompleteTask}
           onDelete={onDeleteTask}
         />
