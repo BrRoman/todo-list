@@ -25,12 +25,12 @@ const Task = ({
   };
 
   return (
-    <div className="w-full flex flex-col border border-gray-200 bg-white rounded-xl mt-3 p-3">
+    <div className="mt-3 flex w-full flex-col rounded-xl border border-gray-500 bg-gray-300 p-3 dark:bg-gray-700">
       <div className="flex flex-col">
         <div className="flex items-start">
           <strong className="max-w-1/2">{task.title}</strong>
 
-          <div className="flex flex-col ms-auto">
+          <div className="ms-auto flex flex-col">
             <small>
               <span className="me-1">Creada el:</span>
               <strong>
@@ -41,19 +41,33 @@ const Task = ({
             </small>
 
             <div className="flex items-center">
-              <small className="ms-auto font-bold">
+              <small className="ms-auto me-2 border-e pe-2 font-bold">
                 <span className="me-1">Prioridad:</span>
                 {PRIORITY_LABELS[task.priority]}
               </small>
 
               <FaPencilAlt
-                className="cursor-pointer text-amber-600 ms-2"
+                className="me-2 cursor-pointer text-amber-600 dark:text-amber-500"
                 title="Editar esta tarea"
                 onClick={() => handleClickTask()}
               />
 
+              <button onClick={() => onToggleComplete(task.id)}>
+                {task.completed ? (
+                  <MdOutlineCheckBox
+                    className="text-2xl text-green-900 dark:text-green-500"
+                    title="Completada"
+                  />
+                ) : (
+                  <MdOutlineCheckBoxOutlineBlank
+                    className="text-2xl"
+                    title="Pendiente"
+                  />
+                )}
+              </button>
+
               <FaTrash
-                className="text-red-800 cursor-pointer ms-2"
+                className="ms-2 cursor-pointer text-red-800 dark:text-red-500"
                 title="Eliminar esta tarea"
                 onClick={() => onDelete(task.id)}
               />
@@ -61,10 +75,10 @@ const Task = ({
           </div>
         </div>
 
-        <p>{task.description}</p>
+        <p className="my-2 border-t border-gray-500">{task.description}</p>
       </div>
 
-      <div className="flex gap-2 justify-center mt-3">
+      {/* <div className="flex gap-2 justify-center mt-3">
         <button
           className="flex items-center bg-green-900 text-white px-4 rounded-xl w-32 h-8"
           onClick={() => onToggleComplete(task.id)}
@@ -76,7 +90,7 @@ const Task = ({
           )}
           <span className="ms-1 text-sm">Terminada</span>
         </button>
-      </div>
+      </div> */}
     </div>
   );
 };
