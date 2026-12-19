@@ -1,4 +1,4 @@
-import { useState, startTransition } from "react";
+import { useState, type Ref, startTransition } from "react";
 import { v4 as uuidv4 } from "uuid";
 import styled, { css } from "styled-components";
 import { GoTriangleUp } from "react-icons/go";
@@ -7,6 +7,7 @@ import type { TaskType } from "../types";
 
 interface FormType {
   key: string;
+  inputRef: Ref<HTMLInputElement>;
   displayForm: boolean;
   setDisplayForm: React.Dispatch<React.SetStateAction<boolean>>;
   tasks: TaskType[];
@@ -51,6 +52,7 @@ const StyledLabel = styled.label`
 `;
 
 const Form = ({
+  inputRef,
   displayForm,
   setDisplayForm,
   tasks,
@@ -157,6 +159,7 @@ const Form = ({
       <div className="my-4 flex w-full flex-col">
         <StyledLabel>Título:</StyledLabel>
         <StyledInput
+          ref={inputRef}
           type="text"
           name="title"
           value={newTask.title}

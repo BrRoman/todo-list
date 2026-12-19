@@ -9,6 +9,7 @@ import { MdOutlineCheckBox } from "react-icons/md";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
 import { FaCircle } from "react-icons/fa";
 import { FaTrash } from "react-icons/fa";
+import { startTransition } from "react";
 
 interface TaskType {
   task: TaskBase;
@@ -16,6 +17,7 @@ interface TaskType {
   setDisplayForm: React.Dispatch<React.SetStateAction<boolean>>;
   onToggleComplete: (id: string) => void;
   onDelete: (id: string) => void;
+  scrollToForm: () => void;
 }
 
 const Task = ({
@@ -24,10 +26,16 @@ const Task = ({
   setDisplayForm,
   onToggleComplete,
   onDelete,
+  scrollToForm,
 }: TaskType) => {
   const handleClickTask = () => {
-    setActiveTaskId(task.id);
-    setDisplayForm(true);
+    startTransition(() => {
+      setActiveTaskId(task.id);
+      setDisplayForm(true);
+      setTimeout(() => {
+        scrollToForm();
+      }, 100);
+    });
   };
 
   return (

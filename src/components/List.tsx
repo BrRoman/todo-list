@@ -7,6 +7,7 @@ interface ListType {
   setDisplayForm: React.Dispatch<React.SetStateAction<boolean>>;
   onToggleCompleteTask: (id: string) => void;
   onDeleteTask: (id: string) => void;
+  scrollToForm: () => void;
 }
 
 const List = ({
@@ -15,6 +16,7 @@ const List = ({
   setDisplayForm,
   onToggleCompleteTask,
   onDeleteTask,
+  scrollToForm,
 }: ListType) => {
   return (
     <>
@@ -26,6 +28,7 @@ const List = ({
           setDisplayForm={setDisplayForm}
           onToggleComplete={onToggleCompleteTask}
           onDelete={onDeleteTask}
+          scrollToForm={scrollToForm}
         />
       ))}
     </>

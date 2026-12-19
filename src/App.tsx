@@ -1,4 +1,4 @@
-import { useState, useEffect, ViewTransition } from "react";
+import { useState, useEffect, useRef, ViewTransition } from "react";
 import { ThemeProvider } from "./contexts/ThemeProvider";
 
 import Header from "./components/Header";
@@ -14,6 +14,18 @@ import "./App.css";
 const LOCAL_STORAGE = "todo_list";
 
 function App() {
+  // Ref del primer input del Form.
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Función para hacer un scroll hasta el Form desde una Task:
+  const handleFocusInput = () => {
+    inputRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+      inline: "nearest",
+    });
+  };
+
   // Estado para almacenar las tareas:
   const [tasks, setTasks] = useState<TaskType[]>(() => {
     try {
@@ -77,6 +89,7 @@ function App() {
             <div className="w-full flex flex-col items-center my-4 pb-4 rounded-md">
               <Form
                 key={activeTaskId}
+                inputRef={inputRef}
                 displayForm={displayForm}
                 setDisplayForm={setDisplayForm}
                 tasks={tasks}
@@ -102,6 +115,7 @@ function App() {
               setDisplayForm={setDisplayForm}
               onToggleCompleteTask={onToggleCompleteTask}
               onDeleteTask={onDeleteTask}
+              scrollToForm={handleFocusInput}
             />
           ) : (
             <p style={{ color: "#015700" }}>No hay tareas</p>
