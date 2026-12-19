@@ -142,7 +142,7 @@ const Form = ({
   };
 
   return (
-    <div className="flex w-full flex-col items-center rounded-md border border-gray-700 bg-gray-100 px-4 dark:border-gray-300 dark:bg-gray-700">
+    <div className="flex w-full flex-col items-center rounded-md border border-gray-700 bg-gray-100 dark:border-gray-300 dark:bg-gray-700">
       {displayForm && (
         <button
           onClick={() =>
@@ -150,60 +150,62 @@ const Form = ({
               setDisplayForm((prev) => !prev);
             })
           }
-          className="flex justify-center"
+          className="flex w-full justify-center rounded-t-md bg-gray-300 dark:bg-gray-600"
         >
           <GoTriangleUp />
         </button>
       )}
 
-      <div className="my-4 flex w-full flex-col">
-        <StyledLabel>Título:</StyledLabel>
-        <StyledInput
-          ref={inputRef}
-          type="text"
-          name="title"
-          value={newTask.title}
-          onChange={handleChange}
-          onClick={() =>
-            startTransition(() => {
-              setError("");
-            })
-          }
-          placeholder="Título de la tarea"
-          $error={error}
-        />
-      </div>
+      <div className="flex w-full flex-col items-center px-4">
+        <div className="my-4 flex w-full flex-col">
+          <StyledLabel>Título:</StyledLabel>
+          <StyledInput
+            ref={inputRef}
+            type="text"
+            name="title"
+            value={newTask.title}
+            onChange={handleChange}
+            onClick={() =>
+              startTransition(() => {
+                setError("");
+              })
+            }
+            placeholder="Título de la tarea"
+            $error={error}
+          />
+        </div>
 
-      <div className="mt-4 mb-2 flex w-full flex-col">
-        <StyledLabel>Descripción:</StyledLabel>
-        <StyledTextArea
-          rows={4}
-          name="description"
-          value={newTask.description}
-          onChange={handleChange}
-          placeholder="Descripción de la tarea"
-        />
-      </div>
+        <div className="mt-4 mb-2 flex w-full flex-col">
+          <StyledLabel>Descripción:</StyledLabel>
+          <StyledTextArea
+            rows={4}
+            name="description"
+            value={newTask.description}
+            onChange={handleChange}
+            placeholder="Descripción de la tarea"
+          />
+        </div>
 
-      <div className="mt-4 mb-2 flex w-full flex-col">
-        <StyledLabel>Prioridad:</StyledLabel>
-        <StyledSelect
-          name="priority"
-          value={newTask.priority}
-          onChange={handleChange}
+        <div className="mt-4 mb-2 flex w-full flex-col">
+          <StyledLabel>Prioridad:</StyledLabel>
+          <StyledSelect
+            name="priority"
+            value={newTask.priority}
+            onChange={handleChange}
+          >
+            <option value="low">Baja</option>
+            <option value="medium">Media</option>
+            <option value="high">Alta</option>
+          </StyledSelect>
+        </div>
+
+        <button
+          className="my-4 w-1/2 cursor-pointer rounded-md bg-blue-500 p-2 text-white md:w-1/3"
+          onClick={handleSubmit}
         >
-          <option value="low">Baja</option>
-          <option value="medium">Media</option>
-          <option value="high">Alta</option>
-        </StyledSelect>
+          Guardar
+        </button>
       </div>
-
-      <button
-        className="my-4 w-1/2 cursor-pointer rounded-md bg-blue-500 p-2 text-white md:w-1/3"
-        onClick={handleSubmit}
-      >
-        Guardar
-      </button>
     </div>
   );
 };
