@@ -1,122 +1,129 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect, useRef, ViewTransition } from "react";
+import { ThemeProvider } from "./contexts/ThemeProvider";
+
+import Header from "./components/Header";
+import Form from "./components/Form";
+import Error from "./components/Error";
+import List from "./components/List";
+
+import type { TaskType } from "./types";
+
+import "./App.css";
+
+// Local storage for the tasks:
+const LOCAL_STORAGE = "todo_list";
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Ref del primer input del Form.
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Función para hacer un scroll hasta el Form desde una Task:
+  const handleFocusInput = () => {
+    inputRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+      inline: "nearest",
+    });
+  };
+
+  // Estado para almacenar las tareas:
+  const [tasks, setTasks] = useState<TaskType[]>(() => {
+    try {
+      const saved = localStorage.getItem(LOCAL_STORAGE);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Estado para almacenar el display del Form:
+  const [displayForm, setDisplayForm] = useState<boolean>(false);
+
+  // Estado para almacenar el ID de la tarea activa
+  // i.e. seleccionada por el usuario en la lista con un click:
+  const [activeTaskId, setActiveTaskId] = useState<string>("");
+
+  // Estado para almacenar el mensaje de error:
+  const [error, setError] = useState<string>("");
+
+  // Manejar el cambio de estado "completada":
+  const onToggleCompleteTask = (id: string) => {
+    const newTasks = tasks.map((task: TaskType) =>
+      task.id === id ? { ...task, completed: !task.completed } : task,
+    );
+    setTasks(newTasks);
+  };
+
+  // Manejar la eliminación de una tarea:
+  const onDeleteTask = (id: string) => {
+    const newTasks = tasks.filter((task: TaskType) => task.id !== id);
+    setTasks(newTasks);
+  };
+
+  // Persistir los datos en el localStorage cada vez que 'tasks' cambia:
+  useEffect(() => {
+    try {
+      localStorage.setItem(LOCAL_STORAGE, JSON.stringify(tasks));
+    } catch (error) {
+      console.error(
+        "No se pudieron guardar las tareas en el localStorage:",
+        error,
+      );
+    }
+  }, [tasks]);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <ThemeProvider>
+      <div className="flex w-full flex-col items-center p-4 md:w-1/2">
+        <Header
+          setDisplayForm={setDisplayForm}
+          setActiveTaskId={setActiveTaskId}
+        />
 
-      <div className="ticks"></div>
+        {displayForm && (
+          <ViewTransition
+            enter="form-fade"
+            exit="form-fade"
+            update="form-resize"
+          >
+            <div className="my-4 flex w-full flex-col items-center rounded-md pb-4">
+              <Form
+                key={activeTaskId}
+                inputRef={inputRef}
+                displayForm={displayForm}
+                setDisplayForm={setDisplayForm}
+                tasks={tasks}
+                setTasks={setTasks}
+                activeTask={tasks.find((t) => t.id === activeTaskId) ?? null}
+                setActiveTask={setActiveTaskId}
+                error={error}
+                setError={setError}
+              />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+              <ViewTransition exit="error-fade">
+                {error && <Error error={error} setError={setError} />}
+              </ViewTransition>
+            </div>
+          </ViewTransition>
+        )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <ViewTransition update="list-slide">
+          {tasks.length > 0 ? (
+            <List
+              tasks={tasks}
+              setActiveTaskId={setActiveTaskId}
+              setDisplayForm={setDisplayForm}
+              onToggleCompleteTask={onToggleCompleteTask}
+              onDeleteTask={onDeleteTask}
+              scrollToForm={handleFocusInput}
+            />
+          ) : (
+            <p style={{ color: "#015700" }}>No hay tareas</p>
+          )}
+        </ViewTransition>
+      </div>
+    </ThemeProvider>
+  );
 }
 
-export default App
+export default App;
