@@ -1,5 +1,5 @@
 import { useState, useEffect, ViewTransition } from "react";
-import { ThemeProvider } from "./contexts/ThemeContext";
+import { ThemeProvider } from "./contexts/ThemeProvider";
 
 import Header from "./components/Header";
 import Form from "./components/Form";
