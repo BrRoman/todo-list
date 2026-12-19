@@ -47,14 +47,17 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderType) => {
 
       <h1 className="font-PM text-2xl text-amber-600">Todo List</h1>
 
-      <div className="ml-auto text-4xl" onClick={() => handleClickTheme()}>
+      <div
+        className="ml-auto cursor-pointer text-4xl"
+        onClick={() => handleClickTheme()}
+      >
         {theme === "dark" && <CiLight title="Modo claro" />}
         {theme === "light" && (
           <MdDarkMode className="text-gray-800" title="Modo oscuro" />
         )}
       </div>
 
-      <button onClick={() => handleClickAdd()}>
+      <button className="ms-2 cursor-pointer" onClick={() => handleClickAdd()}>
         <CiCirclePlus className="text-4xl" title="Añadir tarea" />
       </button>
     </nav>
