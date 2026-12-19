@@ -18,14 +18,6 @@ interface FormType {
 }
 
 const InputStyle = css`
-  /* width: 100%;
-  padding: 10px 12px;
-  background-color: white;
-  border: 1px solid gray;
-  border-radius: 4px;
-  font-family: inherit;
-  font-size: 1rem; */
-
   &:focus {
     outline: none;
     border-color: #007bff;
