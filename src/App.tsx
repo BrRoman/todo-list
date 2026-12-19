@@ -74,7 +74,7 @@ function App() {
 
   return (
     <ThemeProvider>
-      <div className="w-full md:w-1/2 p-4 flex flex-col items-center">
+      <div className="flex w-full flex-col items-center p-4 md:w-1/2">
         <Header
           setDisplayForm={setDisplayForm}
           setActiveTaskId={setActiveTaskId}
@@ -86,7 +86,7 @@ function App() {
             exit="form-fade"
             update="form-resize"
           >
-            <div className="w-full flex flex-col items-center my-4 pb-4 rounded-md">
+            <div className="my-4 flex w-full flex-col items-center rounded-md pb-4">
               <Form
                 key={activeTaskId}
                 inputRef={inputRef}
