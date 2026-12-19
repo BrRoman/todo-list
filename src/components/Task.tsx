@@ -1,7 +1,13 @@
-import { type TaskType as TaskBase, PRIORITY_LABELS } from "../types";
+import {
+  type TaskType as TaskBase,
+  PRIORITY_LABELS,
+  PRIORITY_COLORS,
+  PRIORITY_COLORS_DARK,
+} from "../types";
 import { FaPencilAlt } from "react-icons/fa";
 import { MdOutlineCheckBox } from "react-icons/md";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
+import { FaCircle } from "react-icons/fa";
 import { FaTrash } from "react-icons/fa";
 
 interface TaskType {
@@ -28,7 +34,12 @@ const Task = ({
     <div className="mt-3 flex w-full flex-col rounded-xl border border-gray-500 bg-gray-100 p-3 dark:bg-gray-700">
       <div className="flex flex-col">
         <div className="flex items-start">
-          <strong className="max-w-1/2">{task.title}</strong>
+          <div className="flex w-full max-w-1/2 items-start">
+            <FaCircle
+              className={`font-4xl me-2 mt-1 ${PRIORITY_COLORS[task.priority]}`}
+            />
+            <strong className="flex-11">{task.title}</strong>
+          </div>
 
           <div className="ms-auto flex flex-col">
             <small>
@@ -40,8 +51,10 @@ const Task = ({
               <strong>{new Date(task.date).toLocaleTimeString("es-ES")}</strong>
             </small>
 
-            <div className="flex items-center">
-              <small className="ms-auto me-2 border-e pe-2 font-bold">
+            <div className="flex items-center justify-end">
+              <small
+                className={`${PRIORITY_COLORS[task.priority]} dark:${PRIORITY_COLORS_DARK[task.priority]}ms-auto me-2 border-e border-gray-700 pe-2 font-bold dark:border-white`}
+              >
                 <span className="me-1">Prioridad:</span>
                 {PRIORITY_LABELS[task.priority]}
               </small>
