@@ -1,4 +1,5 @@
 import { useState, useEffect, ViewTransition } from "react";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 import Header from "./components/Header";
 import Form from "./components/Form";
@@ -9,6 +10,7 @@ import type { TaskType } from "./types";
 
 import "./App.css";
 
+// Local storage for the tasks:
 const LOCAL_STORAGE = "todo_list";
 
 function App() {
@@ -25,7 +27,8 @@ function App() {
   // Estado para almacenar el display del Form:
   const [displayForm, setDisplayForm] = useState<boolean>(false);
 
-  // Estado para almacenar el ID de la tarea activa (seleccionada por el usuario en la lista):
+  // Estado para almacenar el ID de la tarea activa
+  // i.e. seleccionada por el usuario en la lista con un click:
   const [activeTaskId, setActiveTaskId] = useState<string>("");
 
   // Estado para almacenar el mensaje de error:
@@ -58,48 +61,54 @@ function App() {
   }, [tasks]);
 
   return (
-    <div className="w-full md:w-1/2 p-4 flex flex-col items-center">
-      <Header
-        setDisplayForm={setDisplayForm}
-        setActiveTaskId={setActiveTaskId}
-      />
+    <ThemeProvider>
+      <div className="w-full md:w-1/2 p-4 flex flex-col items-center">
+        <Header
+          setDisplayForm={setDisplayForm}
+          setActiveTaskId={setActiveTaskId}
+        />
 
-      {displayForm && (
-        <ViewTransition enter="form-fade" exit="form-fade" update="form-resize">
-          <div className="w-full flex flex-col items-center my-4 pb-4 bg-white rounded-md">
-            <Form
-              key={activeTaskId}
-              displayForm={displayForm}
-              setDisplayForm={setDisplayForm}
-              tasks={tasks}
-              setTasks={setTasks}
-              activeTask={tasks.find((t) => t.id === activeTaskId) ?? null}
-              setActiveTask={setActiveTaskId}
-              error={error}
-              setError={setError}
-            />
+        {displayForm && (
+          <ViewTransition
+            enter="form-fade"
+            exit="form-fade"
+            update="form-resize"
+          >
+            <div className="w-full flex flex-col items-center my-4 pb-4 rounded-md">
+              <Form
+                key={activeTaskId}
+                displayForm={displayForm}
+                setDisplayForm={setDisplayForm}
+                tasks={tasks}
+                setTasks={setTasks}
+                activeTask={tasks.find((t) => t.id === activeTaskId) ?? null}
+                setActiveTask={setActiveTaskId}
+                error={error}
+                setError={setError}
+              />
 
-            <ViewTransition exit="error-fade">
-              {error && <Error error={error} setError={setError} />}
-            </ViewTransition>
-          </div>
-        </ViewTransition>
-      )}
-
-      <ViewTransition update="list-slide">
-        {tasks.length > 0 ? (
-          <List
-            tasks={tasks}
-            setActiveTaskId={setActiveTaskId}
-            setDisplayForm={setDisplayForm}
-            onToggleCompleteTask={onToggleCompleteTask}
-            onDeleteTask={onDeleteTask}
-          />
-        ) : (
-          <p style={{ color: "#015700" }}>No hay tareas</p>
+              <ViewTransition exit="error-fade">
+                {error && <Error error={error} setError={setError} />}
+              </ViewTransition>
+            </div>
+          </ViewTransition>
         )}
-      </ViewTransition>
-    </div>
+
+        <ViewTransition update="list-slide">
+          {tasks.length > 0 ? (
+            <List
+              tasks={tasks}
+              setActiveTaskId={setActiveTaskId}
+              setDisplayForm={setDisplayForm}
+              onToggleCompleteTask={onToggleCompleteTask}
+              onDeleteTask={onDeleteTask}
+            />
+          ) : (
+            <p style={{ color: "#015700" }}>No hay tareas</p>
+          )}
+        </ViewTransition>
+      </div>
+    </ThemeProvider>
   );
 }
 
