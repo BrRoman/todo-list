@@ -3,7 +3,7 @@ import { useTheme, COOKIE_NAME } from "../contexts/ThemeContext";
 
 import logo from "../assets/logo.png";
 import { CiCirclePlus } from "react-icons/ci";
-import { CiDark } from "react-icons/ci";
+import { MdDarkMode } from "react-icons/md";
 import { CiLight } from "react-icons/ci";
 
 interface HeaderType {
@@ -42,15 +42,15 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderType) => {
   };
 
   return (
-    <nav className="w-full flex items-center p-4 rounded-md">
-      <img src={logo} alt="logo" className="w-8 me-4" />
+    <nav className="flex w-full items-center rounded-md p-4">
+      <img src={logo} alt="logo" className="me-4 w-8" />
 
       <h1 className="font-PM text-2xl text-amber-600">Todo List</h1>
 
       <div className="ml-auto text-4xl" onClick={() => handleClickTheme()}>
         {theme === "dark" && <CiLight title="Modo claro" />}
         {theme === "light" && (
-          <CiDark className="text-gray-800" title="Modo oscuro" />
+          <MdDarkMode className="text-gray-800" title="Modo oscuro" />
         )}
       </div>
 
