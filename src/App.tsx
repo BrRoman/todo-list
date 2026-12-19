@@ -46,6 +46,15 @@ function App() {
   // Estado para almacenar el mensaje de error:
   const [error, setError] = useState<string>("");
 
+  // Estado para almacenar el filtro de las tareas:
+  const [show, setShow] = useState<string>("pending");
+
+  // Estado para almacenar cómo ordenar las tareas:
+  const [sort, setSort] = useState<string>("fecha");
+
+  // Estado para almacenar el sentido de la ordenación de las tareas:
+  const [order, setOrder] = useState<string>("");
+
   // Manejar el cambio de estado "completada":
   const onToggleCompleteTask = (id: string) => {
     const newTasks = tasks.map((task: TaskType) =>
@@ -116,6 +125,12 @@ function App() {
               onToggleCompleteTask={onToggleCompleteTask}
               onDeleteTask={onDeleteTask}
               scrollToForm={handleFocusInput}
+              show={show}
+              setShow={setShow}
+              sort={sort}
+              setSort={setSort}
+              order={order}
+              setOrder={setOrder}
             />
           ) : (
             <p style={{ color: "#015700" }}>No hay tareas</p>
