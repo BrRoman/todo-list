@@ -1,19 +1,21 @@
 @import url("https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap");
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-PM: "Permanent Marker", cursive;
 }
 
-body {
-  height: 100vh;
-  background-color: rgb(216, 216, 216);
+:root {
+  @apply bg-gray-200 text-gray-900 dark:bg-gray-900 dark:text-white;
 }
 
 #root {
-  display: flex;
-  flex-direction: column;
-  justify-content: start;
-  align-items: center;
-  height: 75%;
+  @apply flex flex-col items-center;
+}
+
+input,
+textarea,
+select {
+  @apply rounded-md border border-gray-700 bg-white px-2 py-1 dark:text-gray-800;
 }
