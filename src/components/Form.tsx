@@ -18,12 +18,13 @@ interface FormType {
 }
 
 const InputStyle = css`
-  width: 100%;
+  /* width: 100%;
   padding: 10px 12px;
-  border: 1px solid #b3b3b3;
+  background-color: white;
+  border: 1px solid gray;
   border-radius: 4px;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 1rem; */
 
   &:focus {
     outline: none;
@@ -55,7 +56,6 @@ const StyledSelect = styled.select`
 const StyledLabel = styled.label`
   margin-bottom: 5px;
   font-weight: bold;
-  color: #4b4b4b;
 `;
 
 const Form = ({
@@ -148,7 +148,7 @@ const Form = ({
   };
 
   return (
-    <div className="w-full flex flex-col items-center px-4">
+    <div className="flex w-full flex-col items-center rounded-md border border-gray-700 bg-gray-300 px-4 dark:border-gray-300 dark:bg-gray-700">
       {displayForm && (
         <button
           onClick={() =>
@@ -162,7 +162,7 @@ const Form = ({
         </button>
       )}
 
-      <div className="w-full flex flex-col my-4">
+      <div className="my-4 flex w-full flex-col">
         <StyledLabel>Título:</StyledLabel>
         <StyledInput
           type="text"
@@ -179,7 +179,7 @@ const Form = ({
         />
       </div>
 
-      <div className="w-full flex flex-col mt-4 mb-2">
+      <div className="mt-4 mb-2 flex w-full flex-col">
         <StyledLabel>Descripción:</StyledLabel>
         <StyledTextArea
           rows={4}
@@ -190,7 +190,7 @@ const Form = ({
         />
       </div>
 
-      <div className="w-full flex flex-col mt-4 mb-2">
+      <div className="mt-4 mb-2 flex w-full flex-col">
         <StyledLabel>Prioridad:</StyledLabel>
         <StyledSelect
           name="priority"
@@ -204,7 +204,7 @@ const Form = ({
       </div>
 
       <button
-        className="w-1/2 md:w-1/3 cursor-pointer rounded-md bg-blue-500 p-2 my-4 text-white hover:bg-blue-600"
+        className="my-4 w-1/2 cursor-pointer rounded-md p-2 text-white md:w-1/3"
         onClick={handleSubmit}
       >
         Guardar
