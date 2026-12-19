@@ -25,7 +25,7 @@ const Task = ({
   };
 
   return (
-    <div className="mt-3 flex w-full flex-col rounded-xl border border-gray-500 bg-gray-300 p-3 dark:bg-gray-700">
+    <div className="mt-3 flex w-full flex-col rounded-xl border border-gray-500 bg-gray-100 p-3 dark:bg-gray-700">
       <div className="flex flex-col">
         <div className="flex items-start">
           <strong className="max-w-1/2">{task.title}</strong>

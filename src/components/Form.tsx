@@ -140,7 +140,7 @@ const Form = ({
   };
 
   return (
-    <div className="flex w-full flex-col items-center rounded-md border border-gray-700 bg-gray-300 px-4 dark:border-gray-300 dark:bg-gray-700">
+    <div className="flex w-full flex-col items-center rounded-md border border-gray-700 bg-gray-100 px-4 dark:border-gray-300 dark:bg-gray-700">
       {displayForm && (
         <button
           onClick={() =>
@@ -196,7 +196,7 @@ const Form = ({
       </div>
 
       <button
-        className="my-4 w-1/2 cursor-pointer rounded-md p-2 text-white md:w-1/3"
+        className="my-4 w-1/2 cursor-pointer rounded-md bg-blue-500 p-2 text-white md:w-1/3"
         onClick={handleSubmit}
       >
         Guardar
