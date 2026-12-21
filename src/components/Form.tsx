@@ -53,7 +53,7 @@ const Form = ({
           id: "",
           title: "",
           description: "",
-          priority: "high",
+          priority: 1,
           completed: false,
           date: new Date(),
         },
@@ -106,7 +106,7 @@ const Form = ({
       id: "",
       title: "",
       description: "",
-      priority: "high",
+      priority: 1,
       completed: false,
       date: new Date(),
     });
