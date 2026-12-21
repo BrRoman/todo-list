@@ -1,6 +1,6 @@
 import { useState, type Ref, startTransition } from "react";
 import { v4 as uuidv4 } from "uuid";
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 import { GoTriangleUp } from "react-icons/go";
 
 import type { TaskType } from "../types";
@@ -18,32 +18,8 @@ interface FormType {
   setError: (error: string) => void;
 }
 
-const InputStyle = css`
-  &:focus {
-    outline: none;
-    border-color: #007bff;
-  }
-`;
-
 const StyledInput = styled.input<{ $error?: string }>`
-  ${InputStyle}
   border-color: ${(props) => props.$error && "#ff2b2b"};
-`;
-
-const StyledTextArea = styled.textarea`
-  ${InputStyle}
-`;
-
-const StyledSelect = styled.select`
-  border: 1px solid #b3b3b3;
-  border-radius: 4px;
-  font-family: inherit;
-  font-size: 1rem;
-
-  &:focus {
-    outline: none;
-    border-color: #007bff;
-  }
 `;
 
 const StyledLabel = styled.label`
@@ -177,7 +153,7 @@ const Form = ({
 
         <div className="mt-4 mb-2 flex w-full flex-col">
           <StyledLabel>Descripción:</StyledLabel>
-          <StyledTextArea
+          <textarea
             rows={4}
             name="description"
             value={newTask.description}
@@ -188,15 +164,15 @@ const Form = ({
 
         <div className="mt-4 mb-2 flex w-full flex-col">
           <StyledLabel>Prioridad:</StyledLabel>
-          <StyledSelect
+          <select
             name="priority"
             value={newTask.priority}
             onChange={handleChange}
           >
-            <option value="low">Baja</option>
-            <option value="medium">Media</option>
-            <option value="high">Alta</option>
-          </StyledSelect>
+            <option value="3">Baja</option>
+            <option value="2">Media</option>
+            <option value="1">Alta</option>
+          </select>
         </div>
 
         <button

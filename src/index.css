@@ -18,4 +18,12 @@ input,
 textarea,
 select {
   @apply rounded-md border border-gray-700 bg-white px-2 py-1 dark:text-gray-800;
+
+  &:focus {
+    @apply border-blue-700 outline-0;
+  }
+}
+
+select.small {
+  @apply mx-2 text-xs sm:text-sm;
 }
