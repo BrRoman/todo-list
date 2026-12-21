@@ -1,9 +1,10 @@
-import { useState, useEffect, useRef, ViewTransition } from "react";
+import { useState, useEffect, useRef, useMemo, ViewTransition } from "react";
 import { ThemeProvider } from "./contexts/ThemeProvider";
 
 import Header from "./components/Header";
 import Form from "./components/Form";
 import Error from "./components/Error";
+import Filters from "./components/Filters";
 import List from "./components/List";
 
 import type { TaskType } from "./types";
@@ -46,6 +47,15 @@ function App() {
   // Estado para almacenar el mensaje de error:
   const [error, setError] = useState<string>("");
 
+  // Estado para almacenar el filtro de las tareas ("todas", "pendientes"…):
+  const [show, setShow] = useState<string>("pending");
+
+  // Estado para almacenar cómo ordenar las tareas ("título", "prioridad", "fecha"):
+  const [sort, setSort] = useState<string>("fecha");
+
+  // Estado para almacenar el sentido de la ordenación de las tareas ("ascendiente", "descendiente"):
+  const [order, setOrder] = useState<string>("");
+
   // Manejar el cambio de estado "completada":
   const onToggleCompleteTask = (id: string) => {
     const newTasks = tasks.map((task: TaskType) =>
@@ -71,6 +81,40 @@ function App() {
       );
     }
   }, [tasks]);
+
+  // Memoization of the visible tasks:
+  const visibleTasks = useMemo<TaskType[]>(() => {
+    return tasks
+      .filter((task) => {
+        if (show === "pending") return !task.completed;
+        if (show === "completed") return task.completed;
+        return true;
+      })
+      .sort((a, b) => {
+        if (sort === "title") {
+          if (order === "oldest") {
+            return a.title.localeCompare(b.title);
+          } else {
+            return b.title.localeCompare(a.title);
+          }
+        }
+        if (sort === "priority") {
+          if (order === "oldest") {
+            return b.priority - a.priority;
+          } else {
+            return a.priority - b.priority;
+          }
+        }
+        if (sort === "date") {
+          if (order === "oldest") {
+            return new Date(a.date).getTime() - new Date(b.date).getTime();
+          } else {
+            return new Date(b.date).getTime() - new Date(a.date).getTime();
+          }
+        }
+        return 0;
+      });
+  }, [tasks, show, sort, order]);
 
   return (
     <ThemeProvider>
@@ -108,9 +152,20 @@ function App() {
         )}
 
         <ViewTransition update="list-slide">
-          {tasks.length > 0 ? (
+          <Filters
+            show={show}
+            setShow={setShow}
+            sort={sort}
+            setSort={setSort}
+            order={order}
+            setOrder={setOrder}
+          />
+        </ViewTransition>
+
+        <ViewTransition update="list-slide">
+          {visibleTasks.length > 0 ? (
             <List
-              tasks={tasks}
+              tasks={visibleTasks}
               setActiveTaskId={setActiveTaskId}
               setDisplayForm={setDisplayForm}
               onToggleCompleteTask={onToggleCompleteTask}

@@ -1,5 +1,6 @@
 import Task from "./Task.tsx";
 import type { TaskType } from "../types.ts";
+import type React from "react";
 
 interface ListType {
   tasks: TaskType[];
@@ -19,7 +20,7 @@ const List = ({
   scrollToForm,
 }: ListType) => {
   return (
-    <>
+    <div className="flex flex-col">
       {tasks.map((task: TaskType) => (
         <Task
           key={task.id}
@@ -31,7 +32,7 @@ const List = ({
           scrollToForm={scrollToForm}
         />
       ))}
-    </>
+    </div>
   );
 };
 
