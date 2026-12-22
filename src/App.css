@@ -1,3 +1,4 @@
+/* Form fade in and out */
 ::view-transition-new(.form-fade) {
   animation: 300ms ease-in both form-fade-in;
 }
@@ -24,11 +25,13 @@
   }
 }
 
+/* Form resize (when eror fades out) */
 ::view-transition-group(.form-resize) {
   animation-duration: 300ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Error fade */
 ::view-transition-old(.error-fade) {
   animation: 500ms ease-out both error-fade-out;
 }
@@ -42,6 +45,7 @@
   }
 }
 
+/* List slide (when form fades out) */
 ::view-transition-group(list-slide) {
   animation-duration: 350ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
