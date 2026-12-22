@@ -20,7 +20,7 @@ const List = ({
   scrollToForm,
 }: ListType) => {
   return (
-    <div className="flex flex-col">
+    <div className="flex w-full flex-col">
       {tasks.map((task: TaskType) => (
         <Task
           key={task.id}
