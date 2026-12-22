@@ -29,7 +29,7 @@ function Filters({
 
   return (
     <div className="mb-2 flex flex-col items-start md:flex-row md:justify-center">
-      <div className="me-2 flex items-center">
+      <div className="me-2 mb-2 flex items-center md:mb-0">
         <p className="text-sm">Mostrar:</p>
 
         <select
