@@ -1,12 +1,12 @@
-import type { SetStateAction } from "react";
+import { startTransition } from "react";
 
 interface FiltersType {
   show: string;
-  setShow: React.Dispatch<SetStateAction<string>>;
+  setShow: React.Dispatch<React.SetStateAction<string>>;
   sort: string;
-  setSort: React.Dispatch<SetStateAction<string>>;
+  setSort: React.Dispatch<React.SetStateAction<string>>;
   order: string;
-  setOrder: React.Dispatch<SetStateAction<string>>;
+  setOrder: React.Dispatch<React.SetStateAction<string>>;
 }
 
 function Filters({
@@ -18,13 +18,13 @@ function Filters({
   setOrder,
 }: FiltersType) {
   const handleChangeShow = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setShow(e.target.value);
+    startTransition(() => setShow(e.target.value));
   };
   const handleChangeSort = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSort(e.target.value);
+    startTransition(() => setSort(e.target.value));
   };
   const handleChangeOrder = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setOrder(e.target.value);
+    startTransition(() => setOrder(e.target.value));
   };
 
   return (

@@ -1,6 +1,7 @@
 import Task from "./Task.tsx";
 import type { TaskType } from "../types.ts";
 import type React from "react";
+import { ViewTransition } from "react";
 
 interface ListType {
   tasks: TaskType[];
@@ -22,15 +23,17 @@ const List = ({
   return (
     <div className="flex w-full flex-col">
       {tasks.map((task: TaskType) => (
-        <Task
-          key={task.id}
-          task={task}
-          setActiveTaskId={setActiveTaskId}
-          setDisplayForm={setDisplayForm}
-          onToggleComplete={onToggleCompleteTask}
-          onDelete={onDeleteTask}
-          scrollToForm={scrollToForm}
-        />
+        <ViewTransition>
+          <Task
+            key={task.id}
+            task={task}
+            setActiveTaskId={setActiveTaskId}
+            setDisplayForm={setDisplayForm}
+            onToggleComplete={onToggleCompleteTask}
+            onDelete={onDeleteTask}
+            scrollToForm={scrollToForm}
+          />
+        </ViewTransition>
       ))}
     </div>
   );
