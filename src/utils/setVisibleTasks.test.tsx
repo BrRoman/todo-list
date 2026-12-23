@@ -40,6 +40,11 @@ const mockTasks: TaskType[] = [
 ];
 
 describe("Utils/setVisibleTasks", () => {
+  it("should return all tasks unmodified if no filter applied", () => {
+    const result = setVisibleTasks(mockTasks, "", "", "");
+    expect(result.map((t) => t.id)).toEqual(["1", "2", "3", "4"]);
+  });
+
   it("should order all tasks by alphabetical order (A-Z)", () => {
     const result = setVisibleTasks(mockTasks, "all", "title", "ascending");
     expect(result.map((t) => t.id)).toEqual(["3", "1", "4", "2"]);
