@@ -30,7 +30,7 @@ function Filters({
   return (
     <div className="mb-2 flex flex-col items-start md:flex-row md:justify-center">
       <div className="me-2 mb-2 flex items-center md:mb-0">
-        <p className="text-sm">Mostrar:</p>
+        <label className="text-sm">Mostrar:</label>
 
         <select
           className="small"
@@ -45,7 +45,7 @@ function Filters({
       </div>
 
       <div className="flex items-center">
-        <p className="me-2 text-sm">Ordenar por:</p>
+        <label className="me-2 text-sm">Ordenar por:</label>
 
         <select
           className="small"
