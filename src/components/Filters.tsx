@@ -33,6 +33,7 @@ function Filters({
         <label className="text-sm">Mostrar:</label>
 
         <select
+          data-testid="select-show"
           className="small"
           name="show"
           value={show}
@@ -48,6 +49,7 @@ function Filters({
         <label className="me-2 text-sm">Ordenar por:</label>
 
         <select
+          data-testid="select-sort"
           className="small"
           name="sort"
           value={sort}
@@ -59,6 +61,7 @@ function Filters({
         </select>
 
         <select
+          data-testid="select-order"
           className="small"
           name="order"
           value={order}
