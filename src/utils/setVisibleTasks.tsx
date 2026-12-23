@@ -14,21 +14,21 @@ const setVisibleTasks = (
     })
     .sort((a, b) => {
       if (sort === "title") {
-        if (order === "oldest") {
+        if (order === "ascending") {
           return a.title.localeCompare(b.title);
         } else {
           return b.title.localeCompare(a.title);
         }
       }
       if (sort === "priority") {
-        if (order === "oldest") {
+        if (order === "ascending") {
           return b.priority - a.priority;
         } else {
           return a.priority - b.priority;
         }
       }
       if (sort === "date") {
-        if (order === "oldest") {
+        if (order === "ascending") {
           return new Date(a.date).getTime() - new Date(b.date).getTime();
         } else {
           return new Date(b.date).getTime() - new Date(a.date).getTime();

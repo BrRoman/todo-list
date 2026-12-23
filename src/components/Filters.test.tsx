@@ -73,13 +73,13 @@ describe("List", () => {
       screen.getByRole("option", { name: "ascendiente" }),
     );
 
-    expect(mockSetOrder).toHaveBeenCalledWith("oldest");
+    expect(mockSetOrder).toHaveBeenCalledWith("ascending");
 
     await user.selectOptions(
       screen.getByTestId("select-order"),
       screen.getByRole("option", { name: "descendiente" }),
     );
 
-    expect(mockSetOrder).toHaveBeenCalledWith("newest");
+    expect(mockSetOrder).toHaveBeenCalledWith("descending");
   });
 });

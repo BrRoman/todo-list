@@ -67,8 +67,8 @@ function Filters({
           value={order}
           onChange={handleChangeOrder}
         >
-          <option value="oldest">ascendiente</option>
-          <option value="newest">descendiente</option>
+          <option value="ascending">ascendiente</option>
+          <option value="descending">descendiente</option>
         </select>
       </div>
     </div>
