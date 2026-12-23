@@ -22,9 +22,9 @@ const setVisibleTasks = (
       }
       if (sort === "priority") {
         if (order === "ascending") {
-          return b.priority - a.priority;
-        } else {
           return a.priority - b.priority;
+        } else {
+          return b.priority - a.priority;
         }
       }
       if (sort === "date") {
