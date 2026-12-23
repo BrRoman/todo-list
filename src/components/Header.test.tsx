@@ -108,7 +108,7 @@ describe("Header", () => {
     expect(getCookie(COOKIE_NAME)).toBe("light");
   });
 
-  it("should call setDisplayForm and reset activeTaskId when clicking 'Añadir tarea'", async () => {
+  it("should call setDisplayForm(true) and reset activeTaskId when clicking 'Añadir tarea'", async () => {
     const user = userEvent.setup();
 
     render(
@@ -123,7 +123,7 @@ describe("Header", () => {
     await user.click(screen.getByTitle("Añadir tarea"));
 
     expect(mockSetActiveTaskId).toHaveBeenCalledWith("");
-
+    
     expect(mockSetDisplayForm).toHaveBeenCalledWith(true);
   });
 });
