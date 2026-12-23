@@ -5,7 +5,7 @@ const setVisibleTasks = (
   show: string,
   sort: string,
   order: string,
-) => {
+): TaskType[] => {
   return [...tasks]
     .filter((task) => {
       if (show === "pending") return !task.completed;
