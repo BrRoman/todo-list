@@ -4,12 +4,12 @@ import userEvent from "@testing-library/user-event";
 
 import Filters from "./Filters";
 
-describe("List", () => {
+describe("Filters", () => {
   const mockSetShow = vi.fn();
   const mockSetSort = vi.fn();
   const mockSetOrder = vi.fn();
 
-  it("should call filtering functions when user clicks on filters", async () => {
+  it("should call setShow(param) when user clicks on 'Mostrar'", async () => {
     const user = userEvent.setup();
 
     render(
@@ -23,7 +23,6 @@ describe("List", () => {
       />,
     );
 
-    // Select "mostrar" (todas / pendientes / completadas):
     await user.selectOptions(
       screen.getByTestId("select-show"),
       screen.getByRole("option", { name: "todas las tareas" }),
@@ -44,8 +43,22 @@ describe("List", () => {
     );
 
     expect(mockSetShow).toHaveBeenCalledWith("completed");
+  });
 
-    // Select "ordenar" (por título / prioridad / fecha):
+  it("should call setSort(param) when user clicks on 'Ordenar'", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Filters
+        show=""
+        setShow={mockSetShow}
+        sort=""
+        setSort={mockSetSort}
+        order=""
+        setOrder={mockSetOrder}
+      />,
+    );
+
     await user.selectOptions(
       screen.getByTestId("select-sort"),
       screen.getByRole("option", { name: "título" }),
@@ -66,8 +79,22 @@ describe("List", () => {
     );
 
     expect(mockSetSort).toHaveBeenCalledWith("date");
+  });
 
-    // Select "sentido" (ascendiente / descendiente):
+  it("should call setOrder(param) when user clicks on 'ascendiente/descendiente'", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Filters
+        show=""
+        setShow={mockSetShow}
+        sort=""
+        setSort={mockSetSort}
+        order=""
+        setOrder={mockSetOrder}
+      />,
+    );
+
     await user.selectOptions(
       screen.getByTestId("select-order"),
       screen.getByRole("option", { name: "ascendiente" }),
