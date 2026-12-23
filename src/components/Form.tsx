@@ -134,9 +134,10 @@ const Form = ({
 
       <div className="flex w-full flex-col items-center px-4">
         <div className="my-4 flex w-full flex-col">
-          <StyledLabel>Título:</StyledLabel>
+          <StyledLabel htmlFor="input-title">Título:</StyledLabel>
           <StyledInput
             ref={inputRef}
+            id="input-title"
             type="text"
             name="title"
             value={newTask.title}
@@ -152,8 +153,9 @@ const Form = ({
         </div>
 
         <div className="mt-4 mb-2 flex w-full flex-col">
-          <StyledLabel>Descripción:</StyledLabel>
+          <StyledLabel htmlFor="input-description">Descripción:</StyledLabel>
           <textarea
+            id="input-description"
             rows={4}
             name="description"
             value={newTask.description}
@@ -163,8 +165,9 @@ const Form = ({
         </div>
 
         <div className="mt-4 mb-2 flex w-full flex-col">
-          <StyledLabel>Prioridad:</StyledLabel>
+          <StyledLabel htmlFor="priority">Prioridad:</StyledLabel>
           <select
+            id="priority"
             name="priority"
             value={newTask.priority}
             onChange={handleChange}

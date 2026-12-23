@@ -1,12 +1,12 @@
-import type { SetStateAction } from "react";
+import { startTransition } from "react";
 
 interface FiltersType {
   show: string;
-  setShow: React.Dispatch<SetStateAction<string>>;
+  setShow: React.Dispatch<React.SetStateAction<string>>;
   sort: string;
-  setSort: React.Dispatch<SetStateAction<string>>;
+  setSort: React.Dispatch<React.SetStateAction<string>>;
   order: string;
-  setOrder: React.Dispatch<SetStateAction<string>>;
+  setOrder: React.Dispatch<React.SetStateAction<string>>;
 }
 
 function Filters({
@@ -18,21 +18,22 @@ function Filters({
   setOrder,
 }: FiltersType) {
   const handleChangeShow = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setShow(e.target.value);
+    startTransition(() => setShow(e.target.value));
   };
   const handleChangeSort = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSort(e.target.value);
+    startTransition(() => setSort(e.target.value));
   };
   const handleChangeOrder = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setOrder(e.target.value);
+    startTransition(() => setOrder(e.target.value));
   };
 
   return (
     <div className="mb-2 flex flex-col items-start md:flex-row md:justify-center">
-      <div className="me-2 flex items-center">
-        <p className="text-sm">Mostrar:</p>
+      <div className="me-2 mb-2 flex items-center md:mb-0">
+        <label className="text-sm">Mostrar:</label>
 
         <select
+          data-testid="select-show"
           className="small"
           name="show"
           value={show}
@@ -45,9 +46,10 @@ function Filters({
       </div>
 
       <div className="flex items-center">
-        <p className="me-2 text-sm">Ordenar por:</p>
+        <label className="me-2 text-sm">Ordenar por:</label>
 
         <select
+          data-testid="select-sort"
           className="small"
           name="sort"
           value={sort}
@@ -59,13 +61,14 @@ function Filters({
         </select>
 
         <select
+          data-testid="select-order"
           className="small"
           name="order"
           value={order}
           onChange={handleChangeOrder}
         >
-          <option value="oldest">ascendiente</option>
-          <option value="newest">descendiente</option>
+          <option value="ascending">ascendiente</option>
+          <option value="descending">descendiente</option>
         </select>
       </div>
     </div>
