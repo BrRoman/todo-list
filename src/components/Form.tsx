@@ -53,7 +53,7 @@ const Form = ({
           id: "",
           title: "",
           description: "",
-          priority: 1,
+          priority: 3,
           completed: false,
           date: new Date(),
         },
@@ -172,9 +172,9 @@ const Form = ({
             value={newTask.priority}
             onChange={handleChange}
           >
-            <option value="3">Baja</option>
+            <option value="1">Baja</option>
             <option value="2">Media</option>
-            <option value="1">Alta</option>
+            <option value="3">Alta</option>
           </select>
         </div>
 
