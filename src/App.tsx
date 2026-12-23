@@ -85,9 +85,10 @@ function App() {
   }, [tasks]);
 
   // Memoization of the visible tasks:
-  const visibleTasks = useMemo(() => {
-    setVisibleTasks(tasks, show, sort, order);
-  }, [tasks, show, sort, order]);
+  const visibleTasks = useMemo(
+    () => setVisibleTasks(tasks, show, sort, order),
+    [tasks, show, sort, order],
+  );
 
   return (
     <ThemeProvider>
