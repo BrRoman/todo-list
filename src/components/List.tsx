@@ -23,9 +23,8 @@ const List = ({
   return (
     <div className="flex w-full flex-col">
       {tasks.map((task: TaskType) => (
-        <ViewTransition>
+        <ViewTransition key={task.id}>
           <Task
-            key={task.id}
             task={task}
             setActiveTaskId={setActiveTaskId}
             setDisplayForm={setDisplayForm}
