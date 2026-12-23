@@ -87,7 +87,7 @@ const Form = ({
 
   // Manejar el añadir/modificar una nueva tarea:
   const handleSubmit = () => {
-    // Verificar que los datos de la tarea no están vacios:
+    // Verificar que los datos de la tarea no estén vacios:
     if (!newTask.title.trim()) {
       startTransition(() => {
         setError("Falta el título de la tarea.");
