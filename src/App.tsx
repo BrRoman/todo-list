@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useMemo, ViewTransition } from "react";
 import { ThemeProvider } from "./contexts/ThemeProvider";
 
+import setVisibleTasks from "./utils/setVisibleTasks";
+
 import Header from "./components/Header";
 import Form from "./components/Form";
 import Error from "./components/Error";
@@ -83,41 +85,14 @@ function App() {
   }, [tasks]);
 
   // Memoization of the visible tasks:
-  const visibleTasks = useMemo<TaskType[]>(() => {
-    return tasks
-      .filter((task) => {
-        if (show === "pending") return !task.completed;
-        if (show === "completed") return task.completed;
-        return true;
-      })
-      .sort((a, b) => {
-        if (sort === "title") {
-          if (order === "oldest") {
-            return a.title.localeCompare(b.title);
-          } else {
-            return b.title.localeCompare(a.title);
-          }
-        }
-        if (sort === "priority") {
-          if (order === "oldest") {
-            return b.priority - a.priority;
-          } else {
-            return a.priority - b.priority;
-          }
-        }
-        if (sort === "date") {
-          if (order === "oldest") {
-            return new Date(a.date).getTime() - new Date(b.date).getTime();
-          } else {
-            return new Date(b.date).getTime() - new Date(a.date).getTime();
-          }
-        }
-        return 0;
-      });
+  const visibleTasks = useMemo(() => {
+    setVisibleTasks(tasks, show, sort, order);
   }, [tasks, show, sort, order]);
 
   return (
     <ThemeProvider>
+      {/** TODO: + Router + Error boundary + Suspense */}
+      {/** TODO: + Testing (unit and behavior) */}
       <div className="flex w-full flex-col items-center p-4 md:w-1/2">
         <Header
           setDisplayForm={setDisplayForm}
