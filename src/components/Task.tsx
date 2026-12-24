@@ -87,11 +87,12 @@ const Task = ({
                 )}
               </button>
 
-              <FaTrash
-                className="ms-2 cursor-pointer text-red-800 dark:text-red-500"
-                title="Eliminar esta tarea"
-                onClick={() => onDelete(task.id)}
-              />
+              <button onClick={() => onDelete(task.id)}>
+                <FaTrash
+                  className="ms-2 cursor-pointer text-red-800 dark:text-red-500"
+                  title="Eliminar esta tarea"
+                />
+              </button>
             </div>
           </div>
         </div>
