@@ -167,6 +167,7 @@ const Form = ({
         <div className="mt-4 mb-2 flex w-full flex-col">
           <StyledLabel htmlFor="priority">Prioridad:</StyledLabel>
           <select
+            data-testid="select-priority"
             id="priority"
             name="priority"
             value={newTask.priority}
