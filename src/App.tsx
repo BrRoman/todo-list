@@ -1,13 +1,11 @@
-import { useState, useEffect, useRef, useMemo, ViewTransition } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./contexts/ThemeProvider";
+import Layout from "./pages/Layout";
+import Home from "./pages/Home";
+import About from "./pages/About";
 
 import setVisibleTasks from "./utils/setVisibleTasks";
-
-import Header from "./components/Header";
-import Form from "./components/Form";
-import Error from "./components/Error";
-import Filters from "./components/Filters";
-import List from "./components/List";
 
 import type { TaskType } from "./types";
 
@@ -90,69 +88,48 @@ function App() {
     [tasks, show, sort, order],
   );
 
+  const outletContext = {
+    tasks,
+    setTasks,
+    visibleTasks,
+    displayForm,
+    setDisplayForm,
+    activeTaskId,
+    setActiveTaskId,
+    inputRef,
+    error,
+    setError,
+    show,
+    setShow,
+    sort,
+    setSort,
+    order,
+    setOrder,
+    onToggleCompleteTask,
+    onDeleteTask,
+    handleFocusInput,
+  };
+
+  const headerProps = {
+    setDisplayForm,
+    setActiveTaskId,
+  };
+
   return (
     <ThemeProvider>
-      {/** TODO: + Router + Error boundary + Suspense */}
-      {/** TODO: + Testing (unit and behavior) */}
-      <div className="flex w-full flex-col items-center p-4 md:w-1/2">
-        <Header
-          setDisplayForm={setDisplayForm}
-          setActiveTaskId={setActiveTaskId}
-        />
-
-        {displayForm && (
-          <ViewTransition
-            enter="form-fade"
-            exit="form-fade"
-            update="form-resize"
+      <BrowserRouter>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Layout outletContext={outletContext} headerProps={headerProps} />
+            }
           >
-            <div className="my-4 flex w-full flex-col items-center rounded-md pb-4">
-              <Form
-                key={activeTaskId}
-                inputRef={inputRef}
-                displayForm={displayForm}
-                setDisplayForm={setDisplayForm}
-                tasks={tasks}
-                setTasks={setTasks}
-                activeTask={tasks.find((t) => t.id === activeTaskId) ?? null}
-                setActiveTask={setActiveTaskId}
-                error={error}
-                setError={setError}
-              />
-
-              <ViewTransition exit="error-fade">
-                {error && <Error error={error} setError={setError} />}
-              </ViewTransition>
-            </div>
-          </ViewTransition>
-        )}
-
-        <ViewTransition update="list-slide">
-          <Filters
-            show={show}
-            setShow={setShow}
-            sort={sort}
-            setSort={setSort}
-            order={order}
-            setOrder={setOrder}
-          />
-        </ViewTransition>
-
-        <ViewTransition update="list-slide">
-          {visibleTasks.length > 0 ? (
-            <List
-              tasks={visibleTasks}
-              setActiveTaskId={setActiveTaskId}
-              setDisplayForm={setDisplayForm}
-              onToggleCompleteTask={onToggleCompleteTask}
-              onDeleteTask={onDeleteTask}
-              scrollToForm={handleFocusInput}
-            />
-          ) : (
-            <p style={{ color: "#015700" }}>No hay tareas</p>
-          )}
-        </ViewTransition>
-      </div>
+            <Route index element={<Home />} />
+            <Route path="about" element={<About />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
     </ThemeProvider>
   );
 }

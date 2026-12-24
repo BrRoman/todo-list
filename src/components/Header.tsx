@@ -1,17 +1,13 @@
 import { useEffect, startTransition } from "react";
 import { useTheme, COOKIE_NAME } from "../contexts/ThemeContext";
+import type { HeaderPropsType } from "../pages/Layout";
 
 import logo from "../assets/logo.png";
 import { CiCirclePlus } from "react-icons/ci";
 import { MdDarkMode } from "react-icons/md";
 import { CiLight } from "react-icons/ci";
 
-interface HeaderType {
-  setDisplayForm: React.Dispatch<React.SetStateAction<boolean>>;
-  setActiveTaskId: React.Dispatch<React.SetStateAction<string>>;
-}
-
-const Header = ({ setDisplayForm, setActiveTaskId }: HeaderType) => {
+const Header = ({ setDisplayForm, setActiveTaskId }: HeaderPropsType) => {
   const { theme, setTheme } = useTheme();
 
   // Manejar el cambio de estado "tema" (oscuro/claro):
