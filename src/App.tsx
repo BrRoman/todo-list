@@ -4,6 +4,7 @@ import { ThemeProvider } from "./contexts/ThemeProvider";
 import Layout from "./pages/Layout";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import NotFound from "./pages/NotFound";
 
 import setVisibleTasks from "./utils/setVisibleTasks";
 
@@ -127,6 +128,7 @@ function App() {
           >
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>
