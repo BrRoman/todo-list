@@ -7,7 +7,7 @@ import renderWithRouter from "../utils/testComponentWithRouter";
 
 import Header from "./Header";
 import About from "../pages/About";
-import { ThemeProvider } from "../contexts/ThemeProvider"; // Update path if needed
+import { ThemeProvider } from "../contexts/ThemeProvider";
 import { COOKIE_NAME, getCookie } from "../contexts/ThemeContext";
 
 describe("Header", () => {
@@ -23,12 +23,11 @@ describe("Header", () => {
     // Limpiamos el documento de su clase "dark" si tiene.
     document.documentElement.classList.remove("dark");
 
-    // Implementamos el window.matchMedia() de nuestro <ThemeProvider /> porque Vitest no lo hace,
-    // y ponemos el tema to "light" (aquí: "matches: false"):
+    // Implementamos el window.matchMedia() de nuestro <ThemeProvider /> porque Vitest no lo hace:
     Object.defineProperty(window, "matchMedia", {
       writable: true,
       value: vi.fn().mockImplementation((query: string) => ({
-        matches: false,
+        matches: false, // Ponemos el tema a "light".
         media: query,
         onchange: null,
         addListener: vi.fn(),
@@ -58,7 +57,6 @@ describe("Header", () => {
     expect(screen.getByTitle("Acerca de Todo List")).toBeInTheDocument();
     expect(screen.getByTitle("Modo oscuro")).toBeInTheDocument();
     expect(screen.getByTitle("Añadir tarea")).toBeInTheDocument();
-
     expect(getCookie(COOKIE_NAME)).toBe("light");
   });
 
@@ -143,10 +141,3 @@ describe("Header", () => {
     expect(mockSetDisplayForm).toHaveBeenCalledWith(true);
   });
 });
-
-/** 
-3 Takeaways to Keep in Your Toolkit
-• Prefer real providers over mocks when possible: Wrapping tests in your real ThemeProvider makes your tests much easier to maintain and catches real integration bugs.
-• Remember jsdom is a simulated browser: Standard DOM features (document.cookie, classList, localStorage) work out of the box, while newer browser APIs (matchMedia, ResizeObserver, IntersectionObserver) usually need a quick vi.fn() stub.
-• Test from the user's perspective: Querying by visible text, alt text, roles, and titles ensures your app works for real users—not just internal code details.
-*/
