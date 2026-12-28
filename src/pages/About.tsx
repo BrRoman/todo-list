@@ -38,10 +38,10 @@ const About = () => {
           Acerca de Todo List
         </h1>
 
-        <div className="flex w-full p-4 text-start text-gray-700 dark:text-gray-300">
+        <div className="flex w-full flex-col items-center p-4 text-start text-gray-700 md:flex-row md:items-start dark:text-gray-300">
           <a href="https://escuelamusk.com/">
             <img
-              className="w-64 rounded-md bg-gray-800 p-4 dark:bg-gray-950"
+              className="mb-4 w-64 rounded-md bg-gray-800 p-4 md:mb-0 dark:bg-gray-950"
               src={logoEscuelaMusk}
               alt="logo Escuela"
             />
@@ -59,7 +59,7 @@ const About = () => {
           </StyledParagraph>
         </div>
 
-        <div className="mx-16 my-4 flex flex-col items-center rounded-md border border-gray-500 bg-gray-500/50 px-16 py-4">
+        <div className="mx-1 my-4 flex flex-col items-center rounded-md border border-gray-500 bg-gray-300/50 px-16 sm:mx-2 sm:py-1 md:mx-8 dark:bg-gray-700">
           <StyledHeader1 className="text-2xl">
             Proyecto Final Aplicación “ToDo”
           </StyledHeader1>
@@ -86,7 +86,7 @@ const About = () => {
 
           <StyledHeader3>Objetivos Específicos:</StyledHeader3>
 
-          <ul className="mx-8">
+          <ul className="mx-0 md:mx-8">
             <li className="flex">
               <FaCheck className="me-2 shrink-0 text-xl text-green-800 dark:text-green-600" />
               <p>
@@ -134,7 +134,7 @@ const About = () => {
             secciones principales:
           </StyledParagraph>
 
-          <div className="mx-8">
+          <div className="mx-0 md:mx-8">
             <StyledHeader3>Página Principal (Lista de Tareas):</StyledHeader3>
 
             <StyledParagraph className="flex">
@@ -203,19 +203,36 @@ const About = () => {
         <div>
           <StyledHeader1>To do:</StyledHeader1>
           <ul className="mx-8">
-            <li className="flex">
+            <li className="mb-4 flex">
               <HiOutlineLightBulb className="me-2 shrink-0 text-4xl text-orange-400 dark:text-yellow-400" />
               <p>
                 Dar al usuario la posibilidad de reagrupar tareas en carpetas.
               </p>
             </li>
 
-            <li className="flex">
+            <li className="mb-4 flex">
               <HiOutlineLightBulb className="me-2 shrink-0 text-4xl text-orange-400 dark:text-yellow-400" />
               <p>
                 Añadir una manija a cada tarea para que el usuario pueda
                 reordenar manualmente la lista (=&gt; añadir una opción en el
                 select "sort": "manualmente").
+              </p>
+            </li>
+
+            <li className="mb-4 flex">
+              <HiOutlineLightBulb className="me-2 shrink-0 text-4xl text-orange-400 dark:text-yellow-400" />
+              <p>
+                Coverage:
+                <ul className="ms-4 list-disc">
+                  <li>
+                    App.tsx: "No se pudieron guardar las tareas en el
+                    localStorage:"
+                  </li>
+
+                  <li>Error.tsx: "startTransition" (to display Error)</li>
+
+                  <li>Form.tsx: "startTransition" (to display Form)</li>
+                </ul>
               </p>
             </li>
           </ul>
