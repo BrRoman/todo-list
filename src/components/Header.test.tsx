@@ -62,6 +62,26 @@ describe("Header", () => {
     expect(getCookie(COOKIE_NAME)).toBe("light");
   });
 
+  it("should navigate to 'about' if user clicks on button", async () => {
+    const user = userEvent.setup();
+
+    renderWithRouter(
+      <ThemeProvider>
+        <Header
+          setDisplayForm={mockSetDisplayForm}
+          setActiveTaskId={mockSetActiveTaskId}
+        />
+        <Routes>
+          <Route path="/about" element={<About />} />
+        </Routes>
+      </ThemeProvider>,
+      { initialEntries: ["/"] },
+    );
+
+    await user.click(screen.getByTitle("Acerca de Todo List"));
+    expect(screen.getByTestId("about")).toBeInTheDocument();
+  });
+
   it("should toggle theme to dark if user clicks on button", async () => {
     const user = userEvent.setup();
 
