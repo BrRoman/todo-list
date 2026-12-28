@@ -27,3 +27,7 @@ select {
 select.small {
   @apply mx-2 text-xs sm:text-sm;
 }
+
+a {
+  @apply font-bold text-blue-900 dark:text-blue-400;
+}
