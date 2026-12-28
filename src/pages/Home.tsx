@@ -81,7 +81,11 @@ const Home = () => {
             scrollToForm={handleFocusInput}
           />
         ) : (
-          <p style={{ color: "#015700" }}>No hay tareas</p>
+          <h1 className="m-8 rounded-md border p-8 text-center text-2xl text-green-900 dark:text-gray-300">
+            No se encontraron tareas
+            <br />
+            correspondientes a los criterios indicados.
+          </h1>
         )}
       </ViewTransition>
     </div>
