@@ -69,7 +69,7 @@ describe("App", () => {
     expect(
       screen.queryByRole("button", { name: "Guardar" }),
     ).not.toBeInTheDocument();
-    expect(screen.getByText("No hay tareas")).toBeInTheDocument();
+    expect(screen.getByText(/No se encontraron tareas.*/)).toBeInTheDocument();
   });
 
   it("should display form when user clicks on 'Añadir tarea'", async () => {
@@ -123,25 +123,29 @@ describe("Lifecycle of a task", () => {
 
     await user.click(screen.getByRole("button", { name: "Pendiente" }));
     expect(screen.queryByText("Nueva tarea")).not.toBeInTheDocument();
-    expect(screen.getByText("No hay tareas")).toBeInTheDocument();
+    expect(screen.getByText(/No se encontraron tareas.*/)).toBeInTheDocument();
 
     await user.selectOptions(
       screen.getByTestId("select-show"),
       screen.getByRole("option", { name: "las tareas completadas" }),
     );
     expect(screen.getByText("Nueva tarea")).toBeInTheDocument();
-    expect(screen.queryByText("No hay tareas")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/No se encontraron tareas.*/),
+    ).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Completada" }));
     expect(screen.queryByText("Nueva tarea")).not.toBeInTheDocument();
-    expect(screen.getByText("No hay tareas")).toBeInTheDocument();
+    expect(screen.getByText(/No se encontraron tareas.*/)).toBeInTheDocument();
 
     await user.selectOptions(
       screen.getByTestId("select-show"),
       screen.getByRole("option", { name: "las tareas pendientes" }),
     );
     expect(screen.getByText("Nueva tarea")).toBeInTheDocument();
-    expect(screen.queryByText("No hay tareas")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/No se encontraron tareas.*/),
+    ).not.toBeInTheDocument();
   });
 
   it("should update a task", async () => {
@@ -206,6 +210,6 @@ describe("Lifecycle of a task", () => {
       screen.getByRole("button", { name: "Eliminar esta tarea" }),
     );
     expect(screen.queryByText("Nueva tarea")).not.toBeInTheDocument();
-    expect(screen.getByText("No hay tareas")).toBeInTheDocument();
+    expect(screen.getByText(/No se encontraron tareas.*/)).toBeInTheDocument();
   });
 });
