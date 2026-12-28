@@ -57,7 +57,6 @@ describe("Task", () => {
     renderTask();
 
     await user.click(screen.getByTitle("Editar esta tarea"));
-
     expect(mockSetActiveTaskId).toHaveBeenCalledWith(mockTask.id);
     expect(mockSetDisplayForm).toHaveBeenCalledOnce();
     expect(mockScrollToForm).not.toHaveBeenCalled();
@@ -72,7 +71,6 @@ describe("Task", () => {
     renderTask();
 
     await user.click(screen.getByRole("button", { name: "Pendiente" }));
-
     expect(mockOnToggleComplete).toHaveBeenCalledWith(mockTask.id);
     expect(mockSetActiveTaskId).not.toHaveBeenCalled();
   });
@@ -85,7 +83,6 @@ describe("Task", () => {
     await user.click(
       screen.getByRole("button", { name: "Eliminar esta tarea" }),
     );
-
     expect(mockOnDelete).toHaveBeenCalledWith(mockTask.id);
     expect(mockSetActiveTaskId).not.toHaveBeenCalled();
   });
