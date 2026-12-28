@@ -137,6 +137,7 @@ const Form = ({
           <StyledLabel htmlFor="input-title">Título:</StyledLabel>
           <StyledInput
             ref={inputRef}
+            data-testid="input-title"
             id="input-title"
             type="text"
             name="title"
@@ -155,6 +156,7 @@ const Form = ({
         <div className="mt-4 mb-2 flex w-full flex-col">
           <StyledLabel htmlFor="input-description">Descripción:</StyledLabel>
           <textarea
+            data-testid="input-description"
             id="input-description"
             rows={4}
             name="description"

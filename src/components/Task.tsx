@@ -67,11 +67,13 @@ const Task = ({
                 {PRIORITY_LABELS[task.priority]}
               </small>
 
-              <FaPencilAlt
+              <button
+                onClick={() => handleClickTask()}
                 className="me-2 cursor-pointer text-amber-600 dark:text-amber-500"
                 title="Editar esta tarea"
-                onClick={() => handleClickTask()}
-              />
+              >
+                <FaPencilAlt />
+              </button>
 
               <button onClick={() => onToggleComplete(task.id)}>
                 {task.completed ? (

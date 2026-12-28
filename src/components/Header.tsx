@@ -1,17 +1,15 @@
 import { useEffect, startTransition } from "react";
 import { useTheme, COOKIE_NAME } from "../contexts/ThemeContext";
+import type { HeaderPropsType } from "../pages/Layout";
+import { NavLink } from "react-router-dom";
 
 import logo from "../assets/logo.png";
+import { FaQuestion } from "react-icons/fa6";
 import { CiCirclePlus } from "react-icons/ci";
 import { MdDarkMode } from "react-icons/md";
 import { CiLight } from "react-icons/ci";
 
-interface HeaderType {
-  setDisplayForm: React.Dispatch<React.SetStateAction<boolean>>;
-  setActiveTaskId: React.Dispatch<React.SetStateAction<string>>;
-}
-
-const Header = ({ setDisplayForm, setActiveTaskId }: HeaderType) => {
+const Header = ({ setDisplayForm, setActiveTaskId }: HeaderPropsType) => {
   const { theme, setTheme } = useTheme();
 
   // Manejar el cambio de estado "tema" (oscuro/claro):
@@ -42,13 +40,21 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderType) => {
   };
 
   return (
-    <nav className="flex w-full items-center rounded-md p-4">
-      <img src={logo} alt="logo" className="me-4 w-8" />
+    <nav className="flex w-full items-center p-4">
+      <NavLink to="/" className="flex">
+        <img src={logo} alt="logo" className="me-4 h-8 w-8" />
 
-      <h1 className="font-PM text-2xl text-amber-600">Todo List</h1>
+        <h1 className="font-PM text-2xl text-amber-600">Todo List</h1>
+      </NavLink>
+
+      <NavLink to="about" className="ml-auto cursor-pointer">
+        <button>
+          <FaQuestion className="text-2xl" title="Acerca de Todo List" />
+        </button>
+      </NavLink>
 
       <div
-        className="ml-auto cursor-pointer text-4xl"
+        className="ms-2 cursor-pointer text-4xl"
         onClick={() => handleClickTheme()}
       >
         {theme === "dark" && <CiLight title="Modo claro" />}
