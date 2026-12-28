@@ -47,9 +47,12 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderPropsType) => {
         <h1 className="font-PM text-2xl text-amber-600">Todo List</h1>
       </NavLink>
 
-      <NavLink to="about" className="ml-auto cursor-pointer">
+      <NavLink to="about" className="ml-auto flex">
         <button>
-          <FaQuestion className="text-2xl" title="Acerca de Todo List" />
+          <FaQuestion
+            className="cursor-pointer text-2xl"
+            title="Acerca de Todo List"
+          />
         </button>
       </NavLink>
 
