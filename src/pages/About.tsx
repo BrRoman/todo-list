@@ -60,7 +60,7 @@ const About = () => {
         </div>
 
         <div className="mx-0 my-4 flex flex-col items-center rounded-md border border-gray-500 bg-gray-300/50 px-2 sm:mx-8 sm:px-16 sm:py-1 dark:bg-gray-700">
-          <StyledHeader1 className="text-2xl">
+          <StyledHeader1 className="text-center text-2xl">
             Proyecto Final Aplicación “ToDo”
           </StyledHeader1>
 
