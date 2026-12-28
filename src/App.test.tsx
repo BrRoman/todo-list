@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { describe, expect, it } from "vitest";
+import { beforeEach, afterEach, describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Routes, Route } from "react-router-dom";
@@ -85,5 +85,127 @@ describe("App", () => {
       screen.queryByPlaceholderText("Descripción de la tarea"),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("combobox")).toHaveLength(4);
+  });
+});
+
+describe("Lifecycle of a task", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  it("should toggle pending state of a task", async () => {
+    const user = userEvent.setup();
+
+    localStorage.setItem(
+      "todo_list",
+      JSON.stringify([
+        {
+          id: 1,
+          title: "Nueva tarea",
+          description: "Descripción de la nueva tarea",
+          priority: 3,
+          completed: false,
+          date: new Date(),
+        },
+      ]),
+    );
+
+    render(<App />);
+
+    expect(screen.getByText("Nueva tarea")).toBeInTheDocument();
+    expect(
+      screen.getByText("Descripción de la nueva tarea"),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Pendiente" }));
+    expect(screen.queryByText("Nueva tarea")).not.toBeInTheDocument();
+    expect(screen.getByText("No hay tareas")).toBeInTheDocument();
+
+    await user.selectOptions(
+      screen.getByTestId("select-show"),
+      screen.getByRole("option", { name: "las tareas completadas" }),
+    );
+    expect(screen.getByText("Nueva tarea")).toBeInTheDocument();
+    expect(screen.queryByText("No hay tareas")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Completada" }));
+    expect(screen.queryByText("Nueva tarea")).not.toBeInTheDocument();
+    expect(screen.getByText("No hay tareas")).toBeInTheDocument();
+
+    await user.selectOptions(
+      screen.getByTestId("select-show"),
+      screen.getByRole("option", { name: "las tareas pendientes" }),
+    );
+    expect(screen.getByText("Nueva tarea")).toBeInTheDocument();
+    expect(screen.queryByText("No hay tareas")).not.toBeInTheDocument();
+  });
+
+  it("should update a task", async () => {
+    const user = userEvent.setup();
+
+    localStorage.setItem(
+      "todo_list",
+      JSON.stringify([
+        {
+          id: 1,
+          title: "Nueva tarea",
+          description: "Descripción de la nueva tarea",
+          priority: 3,
+          completed: false,
+          date: new Date(),
+        },
+      ]),
+    );
+
+    render(<App />);
+
+    await user.click(screen.getByRole("button", { name: "Editar esta tarea" }));
+    expect(screen.getByTestId("input-title")).toHaveValue("Nueva tarea");
+
+    await user.type(screen.getByTestId("input-title"), "Tarea modificada", {
+      initialSelectionStart: 0,
+      initialSelectionEnd: "Nueva tarea".length,
+    });
+    await user.click(screen.getByRole("button", { name: "Guardar" }));
+    expect(
+      screen.queryByPlaceholderText("Título de la tarea"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByPlaceholderText("Descripción de la tarea"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Guardar" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText("Tarea modificada")).toBeInTheDocument();
+  });
+
+  it("should delete a task", async () => {
+    const user = userEvent.setup();
+
+    localStorage.setItem(
+      "todo_list",
+      JSON.stringify([
+        {
+          id: 1,
+          title: "Nueva tarea",
+          description: "Descripción de la nueva tarea",
+          priority: 3,
+          completed: false,
+          date: new Date(),
+        },
+      ]),
+    );
+
+    render(<App />);
+
+    await user.click(
+      screen.getByRole("button", { name: "Eliminar esta tarea" }),
+    );
+    expect(screen.queryByText("Nueva tarea")).not.toBeInTheDocument();
+    expect(screen.getByText("No hay tareas")).toBeInTheDocument();
   });
 });
