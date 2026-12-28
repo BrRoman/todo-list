@@ -10,19 +10,18 @@ describe("App", () => {
     render(<App />);
 
     expect(screen.getAllByRole("combobox")).toHaveLength(3);
-
+    expect(screen.getByTestId("select-show")).toHaveValue("pending");
+    expect(screen.getByTestId("select-sort")).toHaveValue("priority");
+    expect(screen.getByTestId("select-order")).toHaveValue("descending");
     expect(
       screen.queryByPlaceholderText("Título de la tarea"),
     ).not.toBeInTheDocument();
-
     expect(
       screen.queryByPlaceholderText("Descripción de la tarea"),
     ).not.toBeInTheDocument();
-
     expect(
       screen.queryByRole("button", { name: "Guardar" }),
     ).not.toBeInTheDocument();
-
     expect(screen.getByText("No hay tareas")).toBeInTheDocument();
   });
 
@@ -32,15 +31,12 @@ describe("App", () => {
     render(<App />);
 
     await user.click(screen.getByTitle(/Añadir tarea/));
-
     expect(
       screen.queryByPlaceholderText("Título de la tarea"),
     ).toBeInTheDocument();
-
     expect(
       screen.queryByPlaceholderText("Descripción de la tarea"),
     ).toBeInTheDocument();
-
     expect(screen.getAllByRole("combobox")).toHaveLength(4);
   });
 });
