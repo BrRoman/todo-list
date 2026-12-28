@@ -4,7 +4,10 @@ import { IoIosCloseCircleOutline } from "react-icons/io";
 
 const About = () => {
   return (
-    <div className="flex min-h-96 w-full flex-col items-center rounded border border-gray-500 dark:border-white">
+    <div
+      data-testid="about"
+      className="flex min-h-96 w-full flex-col items-center rounded border border-gray-500 dark:border-white"
+    >
       <div className="flex w-full justify-center">
         <div className="flex-1"></div>
 
