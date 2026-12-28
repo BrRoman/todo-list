@@ -50,7 +50,7 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderPropsType) => {
       <NavLink to="about" className="ml-auto flex">
         <button>
           <FaQuestion
-            className="cursor-pointer text-2xl"
+            className="cursor-pointer text-2xl text-gray-700 dark:text-white"
             title="Acerca de Todo List"
           />
         </button>
