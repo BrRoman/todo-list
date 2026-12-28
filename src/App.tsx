@@ -52,10 +52,10 @@ function App() {
   const [show, setShow] = useState<string>("pending");
 
   // Estado para almacenar cómo ordenar las tareas ("título", "prioridad", "fecha"):
-  const [sort, setSort] = useState<string>("fecha");
+  const [sort, setSort] = useState<string>("priority");
 
   // Estado para almacenar el sentido de la ordenación de las tareas ("ascendiente", "descendiente"):
-  const [order, setOrder] = useState<string>("");
+  const [order, setOrder] = useState<string>("descending");
 
   // Manejar el cambio de estado "completada":
   const onToggleCompleteTask = (id: string) => {
