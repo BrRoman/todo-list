@@ -41,17 +41,17 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderPropsType) => {
 
   return (
     <nav className="flex w-full items-center p-4">
-      <NavLink to="" className="flex">
+      <NavLink to="/" className="flex">
         <img src={logo} alt="logo" className="me-4 h-8 w-8" />
 
         <h1 className="font-PM text-2xl text-amber-600">Todo List</h1>
       </NavLink>
 
-      <button className="ml-auto cursor-pointer">
-        <NavLink to="about">
+      <NavLink to="about" className="ml-auto cursor-pointer">
+        <button>
           <FaQuestion className="text-2xl" title="Acerca de Todo List" />
-        </NavLink>
-      </button>
+        </button>
+      </NavLink>
 
       <div
         className="ms-2 cursor-pointer text-4xl"
