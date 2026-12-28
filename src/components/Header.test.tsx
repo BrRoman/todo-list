@@ -1,9 +1,12 @@
 import "@testing-library/jest-dom/vitest";
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Routes, Route } from "react-router-dom";
+import renderWithRouter from "../utils/testComponentWithRouter";
 
 import Header from "./Header";
+import About from "../pages/About";
 import { ThemeProvider } from "../contexts/ThemeProvider"; // Update path if needed
 import { COOKIE_NAME, getCookie } from "../contexts/ThemeContext";
 
@@ -38,23 +41,22 @@ describe("Header", () => {
   });
 
   it("should display logo, heading and buttons", () => {
-    render(
+    renderWithRouter(
       <ThemeProvider>
         <Header
           setDisplayForm={mockSetDisplayForm}
           setActiveTaskId={mockSetActiveTaskId}
         />
       </ThemeProvider>,
+      { initialEntries: ["/"] },
     );
 
     expect(screen.getByAltText("logo")).toBeInTheDocument();
-
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Todo List",
     );
-
+    expect(screen.getByTitle("Acerca de Todo List")).toBeInTheDocument();
     expect(screen.getByTitle("Modo oscuro")).toBeInTheDocument();
-
     expect(screen.getByTitle("Añadir tarea")).toBeInTheDocument();
 
     expect(getCookie(COOKIE_NAME)).toBe("light");
@@ -63,21 +65,19 @@ describe("Header", () => {
   it("should toggle theme to dark if user clicks on button", async () => {
     const user = userEvent.setup();
 
-    render(
+    renderWithRouter(
       <ThemeProvider>
         <Header
           setDisplayForm={mockSetDisplayForm}
           setActiveTaskId={mockSetActiveTaskId}
         />
       </ThemeProvider>,
+      { initialEntries: ["/"] },
     );
 
     await user.click(screen.getByTitle("Modo oscuro"));
-
     expect(screen.getByTitle("Modo claro")).toBeInTheDocument();
-
     expect(document.documentElement.classList.contains("dark")).toBe(true);
-
     expect(getCookie(COOKIE_NAME)).toBe("dark");
   });
 
@@ -86,44 +86,40 @@ describe("Header", () => {
 
     document.cookie = `${COOKIE_NAME}=dark; path=/;`;
 
-    render(
+    renderWithRouter(
       <ThemeProvider>
         <Header
           setDisplayForm={mockSetDisplayForm}
           setActiveTaskId={mockSetActiveTaskId}
         />
       </ThemeProvider>,
+      { initialEntries: ["/"] },
     );
 
     expect(screen.getByTitle("Modo claro")).toBeInTheDocument();
-
     expect(document.documentElement.classList.contains("dark")).toBe(true);
 
     await user.click(screen.getByTitle("Modo claro"));
-
     expect(screen.getByTitle("Modo oscuro")).toBeInTheDocument();
-
     expect(document.documentElement.classList.contains("dark")).toBe(false);
-
     expect(getCookie(COOKIE_NAME)).toBe("light");
   });
 
   it("should call setDisplayForm(true) and reset activeTaskId when clicking 'Añadir tarea'", async () => {
     const user = userEvent.setup();
 
-    render(
+    renderWithRouter(
       <ThemeProvider>
         <Header
           setDisplayForm={mockSetDisplayForm}
           setActiveTaskId={mockSetActiveTaskId}
         />
       </ThemeProvider>,
+      { initialEntries: ["/"] },
     );
 
     await user.click(screen.getByTitle("Añadir tarea"));
-
     expect(mockSetActiveTaskId).toHaveBeenCalledWith("");
-    
     expect(mockSetDisplayForm).toHaveBeenCalledWith(true);
   });
 });
