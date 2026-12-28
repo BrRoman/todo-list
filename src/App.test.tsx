@@ -2,8 +2,55 @@ import "@testing-library/jest-dom/vitest";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Routes, Route } from "react-router-dom";
+import renderWithRouter from "./utils/testComponentWithRouter";
 
 import App from "./App";
+import About from "./pages/About";
+import NotFound from "./pages/NotFound";
+
+describe("Routing", () => {
+  const MockHome = () => <div data-testid="home">Home</div>;
+
+  it("should render NotFound when unknown route (like /blog) is given", () => {
+    renderWithRouter(
+      <Routes>
+        <Route path="/" element={<MockHome />} />
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>,
+      { initialEntries: ["/blog"] },
+    );
+
+    expect(screen.getByTestId("not-found")).toBeInTheDocument();
+  });
+
+  it("should render Home when '/' is given", () => {
+    renderWithRouter(
+      <Routes>
+        <Route path="/" element={<MockHome />} />
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>,
+      { initialEntries: ["/"] },
+    );
+
+    expect(screen.getByTestId("home")).toBeInTheDocument();
+  });
+
+  it("should render About when 'about' is given", () => {
+    renderWithRouter(
+      <Routes>
+        <Route path="/" element={<MockHome />} />
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>,
+      { initialEntries: ["/about"] },
+    );
+
+    expect(screen.getByTestId("about")).toBeInTheDocument();
+  });
+});
 
 describe("App", () => {
   it("should display 3 selects, no form and no task", () => {
