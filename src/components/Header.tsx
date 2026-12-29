@@ -9,6 +9,8 @@ import { CiCirclePlus } from "react-icons/ci";
 import { MdDarkMode } from "react-icons/md";
 import { CiLight } from "react-icons/ci";
 
+// Este componente es la barra superior de la aplicación.
+// Contiene el logo y los botones "about", "tema" y "añadir".
 const Header = ({ setDisplayForm, setActiveTaskId }: HeaderPropsType) => {
   const { theme, setTheme } = useTheme();
 
@@ -18,6 +20,8 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderPropsType) => {
     document.cookie = `${name}=${value}; expires=${expires}; path=/; SameSite=Lax`;
   }
 
+  // Cada vez que el tema cambia, modificamos el estilo del documento,
+  // añadiendole o quitándole la clase "dark":
   useEffect(() => {
     const root = document.documentElement;
     if (theme === "dark") {
@@ -25,9 +29,11 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderPropsType) => {
     } else {
       root.classList.remove("dark");
     }
+    // Además modificamos nuestra cookie:
     setCookie(COOKIE_NAME, theme);
   }, [theme]);
 
+  // Si "añadir", vacíamos activeTask para que el Form sea limpio:
   const handleClickAdd = () => {
     setActiveTaskId("");
     startTransition(() => {
@@ -35,6 +41,7 @@ const Header = ({ setDisplayForm, setActiveTaskId }: HeaderPropsType) => {
     });
   };
 
+  // Manejar el cambio de tema:
   const handleClickTheme = () => {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };

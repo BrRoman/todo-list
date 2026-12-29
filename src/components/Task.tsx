@@ -101,20 +101,6 @@ const Task = ({
 
         <p className="my-2 border-t border-gray-500">{task.description}</p>
       </div>
-
-      {/* <div className="flex gap-2 justify-center mt-3">
-        <button
-          className="flex items-center bg-green-900 text-white px-4 rounded-xl w-32 h-8"
-          onClick={() => onToggleComplete(task.id)}
-        >
-          {task.completed ? (
-            <MdOutlineCheckBox className="text-4xl" />
-          ) : (
-            <MdOutlineCheckBoxOutlineBlank className="text-4xl" />
-          )}
-          <span className="ms-1 text-sm">Terminada</span>
-        </button>
-      </div> */}
     </div>
   );
 };

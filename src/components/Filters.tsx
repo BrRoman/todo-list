@@ -1,5 +1,6 @@
 import { startTransition } from "react";
 
+// Estas variables y funciones tienen su descripción en App.tsx:
 interface FiltersType {
   show: string;
   setShow: React.Dispatch<React.SetStateAction<string>>;
@@ -17,6 +18,7 @@ function Filters({
   order,
   setOrder,
 }: FiltersType) {
+  // Funciones llamadas cuando el usuario modifica los filtros:
   const handleChangeShow = (e: React.ChangeEvent<HTMLSelectElement>) => {
     startTransition(() => setShow(e.target.value));
   };
@@ -33,7 +35,7 @@ function Filters({
         <label className="text-sm">Mostrar:</label>
 
         <select
-          data-testid="select-show"
+          data-testid="select-show" // data-testid permitte recuperar el elemento más facílmente durante los tests.
           className="small"
           name="show"
           value={show}

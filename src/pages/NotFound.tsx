@@ -1,3 +1,4 @@
+// Este componente se pinta cuando la URL no corresponde a ninguna Ruta:
 function NotFound() {
   return (
     <div data-testid="not-found">
