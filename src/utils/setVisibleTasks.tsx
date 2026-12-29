@@ -1,5 +1,13 @@
 import type { TaskType } from "../types";
 
+/**
+ * Esta función devuelve un arreglo de tareas filtradas según los parametros de intrada.
+ * @param {TaskType[]} tasks - La lista de todas las tareas a filtrar.
+ * @param {('all'|'pending'|'completed')} show - Qué tareas pintar.
+ * @param {('title'|'priority'|'date')}sort - Según qué campo filtrar.
+ * @param {('ascending'|'descending')}order - En qué dirección ordenar las tareas.
+ * @returns {TaskType[]} El arreglo de las tareas filtradas y ordenadas.
+ */
 const setVisibleTasks = (
   tasks: TaskType[],
   show: string,

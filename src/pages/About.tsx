@@ -4,6 +4,7 @@ import logoEscuelaMusk from "../assets/logo-escuela-musk.svg";
 import { FaCheck } from "react-icons/fa";
 import { HiOutlineLightBulb } from "react-icons/hi";
 
+// Estilizamos con styled-components los elementos repetidos:
 const StyledHeader1 = styled.h1`
   margin: 20px 0;
   font-size: 1.8rem;

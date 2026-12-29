@@ -12,7 +12,14 @@ import type { TaskType } from "./types";
 
 import "./App.css";
 
-// Local storage for the tasks:
+/**
+ * Este componente es el componente maestro de la aplicación.
+ * Se carga de definir las variables y funciones de estado, las agrupa en un contexto y las inyecta en los sub-componentes.
+ * Se carga también del routing, es decir llamar a las páginas correspondientes a la URL.
+ * Finalmente abarca todo en un ThemeProvider que maneja el tema (oscuro/claro) en toda la aplicación.
+ */
+
+// Nombre del local storage for the tasks:
 const LOCAL_STORAGE = "todo_list";
 
 function App() {
@@ -89,6 +96,7 @@ function App() {
     [tasks, show, sort, order],
   );
 
+  // Context que será inyectado en las páginas de la aplicación por el Router:
   const outletContext = {
     tasks,
     setTasks,
@@ -111,6 +119,7 @@ function App() {
     handleFocusInput,
   };
 
+  // Props que serán usadas por el Header (Nav):
   const headerProps = {
     setDisplayForm,
     setActiveTaskId,

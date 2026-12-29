@@ -12,6 +12,9 @@ interface ListType {
   scrollToForm: () => void;
 }
 
+/** Este componente contiene la lista de las tareas.
+/* Recibe las tareas como un arreglo, hace un map() sobre este arreglo,
+/* y devuelve un arreglo de componentes Task. */
 const List = ({
   tasks,
   setActiveTaskId,

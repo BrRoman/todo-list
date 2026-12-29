@@ -36,6 +36,7 @@ export type LayoutType = {
   headerProps: HeaderPropsType;
 };
 
+// Este componente corresponde a la Ruta "madre" ("/") y contiene dentro de Outlet todas las Rutas "hijas", devolviéndoles su contexto y sus props:
 const Layout = ({ outletContext, headerProps }: LayoutType) => {
   return (
     <>

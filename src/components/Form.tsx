@@ -18,6 +18,7 @@ interface FormType {
   setError: (error: string) => void;
 }
 
+// Estilizamos los componentes que aparecen varias veces en el Form:
 const StyledInput = styled.input<{ $error?: string }>`
   border-color: ${(props) => props.$error && "#ff2b2b"};
 `;
@@ -42,6 +43,8 @@ const Form = ({
   const [newTask, setNewTask] = useState<TaskType>(
     activeTask
       ? {
+          /** Si hay una tarea activa, significa que el usuario ha hecho un click sobre una en la lista.
+           * Rellenamos el Form con los datos de esta tarea: */
           id: activeTask.id,
           title: activeTask.title,
           description: activeTask.description,
@@ -50,6 +53,9 @@ const Form = ({
           date: activeTask.date,
         }
       : {
+          /** Si no hay tarea activa, es una nueva tarea.
+           * Ponemos los valores por defecto:
+           */
           id: "",
           title: "",
           description: "",
@@ -59,7 +65,8 @@ const Form = ({
         },
   );
 
-  // Manejar el cambio del input:
+  // Manejar el cambio del input, es decir
+  // modificar newTask según los nuevos contenidos de los campos:
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -69,19 +76,24 @@ const Form = ({
     setNewTask({ ...newTask, [name]: value });
   };
 
+  // Manejar la creación de una nueva tarea:
   const addTask = (newTask: TaskType) => {
     // Generar un id único:
     const newId = uuidv4();
-
-    // Desestructurar los datos de "tasks" y de la "newTask" en un solo array:
+    // Añadir la nueva tarea, es decir
+    // desestructurar los datos de "tasks" y de la "newTask" en un solo array:
     setTasks([...tasks, { ...newTask, id: newId }]);
   };
 
+  // Manejar la actualización de una tarea existente:
   const updateTask = (newTask: TaskType) => {
+    // Recorrimos todas las tareas. Al encontrar la tarea identificado por su ID, la modificamos:
     const newTasks = tasks.map((task: TaskType) =>
       task.id === newTask.id ? newTask : task,
     );
+    // Y reemplazamos tasks por newTasks:
     setTasks(newTasks);
+    // Finalmente reinitializamos la variable de estado activeTask:
     setActiveTask("");
   };
 
@@ -122,6 +134,7 @@ const Form = ({
       {displayForm && (
         <button
           onClick={() =>
+            // Abrimos el Form con una transition para una mejor experiencia de usuario:
             startTransition(() => {
               setDisplayForm((prev) => !prev);
             })

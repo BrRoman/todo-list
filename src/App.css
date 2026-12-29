@@ -25,7 +25,7 @@
   }
 }
 
-/* Form resize (when eror fades out) */
+/* Form resize (cuando Error fades out) */
 ::view-transition-group(.form-resize) {
   animation-duration: 300ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -45,7 +45,7 @@
   }
 }
 
-/* List slide (when form fades out) */
+/* List slide (cuando el Form aparece o desaparece). */
 ::view-transition-group(list-slide) {
   animation-duration: 350ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
